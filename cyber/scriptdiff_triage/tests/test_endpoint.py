@@ -37,7 +37,10 @@ class _Server(BaseHTTPRequestHandler):
             self.send_response(500)
             self.end_headers()
             return
-        reply = {"choices": [{"message": {"role": "assistant", "content": verdict_reply("benign")}}]}
+        reply = {
+            "choices": [{"message": {"role": "assistant", "content": verdict_reply("benign")}}],
+            "usage": {"prompt_tokens": 11, "completion_tokens": 7},
+        }
         payload = json.dumps(reply).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -62,9 +65,12 @@ def endpoint():
 
 def test_endpoint_replies_are_collected_and_failures_count_as_unanswered(endpoint, monkeypatch):
     monkeypatch.setenv("SDT_TEST_KEY", "secret-token")
-    replies = evaluate.query_endpoint(
+    replies, record = evaluate.query_endpoint(
         ITEMS, endpoint, "stub-model", votes=2, api_key_env="SDT_TEST_KEY", concurrency=2, timeout=5, retries=0
     )
+    assert (record["requests"], record["failed_requests"]) == (4, 2)
+    assert (record["prompt_tokens"], record["completion_tokens"]) == (22, 14)  # two answered requests
+    assert (record["votes"], record["temperature"], record["vote_temperature"]) == (2, 0.0, 0.7)
     assert replies["sdt-000000000001"] == [verdict_reply("benign")] * 2
     assert replies["sdt-000000000002"] == ["", ""]
 
@@ -77,3 +83,9 @@ def test_endpoint_replies_are_collected_and_failures_count_as_unanswered(endpoin
     result = evaluate.evaluate(ITEMS, replies, resamples=0)
     assert result["metrics"]["answer_parsed_rate"]["value"] == 0.5
     assert [record["reward"] for record in result["per_item"]] == [pytest.approx(1.0), 0.0]
+    assert result["vote_consistency"] == {
+        "votes": 2,
+        "right_call_first": 0.5,
+        "right_call_any": 0.5,
+        "right_call_all": 0.5,
+    }

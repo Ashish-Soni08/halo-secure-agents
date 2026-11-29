@@ -234,6 +234,9 @@ def test_command_line_builds_verifies_scores_and_exports(tmp_path, capsys):
     systems = json.loads((tmp_path / "baselines.json").read_text())["systems"]
     assert systems["always_benign"]["metrics"]["malicious_caught"]["value"] == 0.0
     assert systems["always_malicious"]["metrics"]["false_quarantine_rate"]["value"] == 1.0
+    assert systems["reference_answer"]["metrics"]["mean_reward"]["value"] == pytest.approx(1.0)
+    assert systems["no_answer"]["metrics"]["mean_reward"]["value"] == 0.0
+    assert systems["always_benign"]["metrics"]["skill_over_allow_all"]["value"] == pytest.approx(0.0)
 
     eval_items = evaluate.load_jsonl(data / "eval.jsonl")
     predictions = tmp_path / "predictions.jsonl"
@@ -247,6 +250,8 @@ def test_command_line_builds_verifies_scores_and_exports(tmp_path, capsys):
     result = json.loads((tmp_path / "r.json").read_text())
     assert result["metrics"]["mean_reward"]["value"] == pytest.approx(1.0)
     assert result["slices"]["lineage_seen"]["yes"]["items"] == 2
+    assert result["run"]["predictions"] == "predictions.jsonl" and result["run"]["seal_checked"] is True
+    assert result["run"]["package_version"] and result["run"]["date"].endswith("Z")
 
     cli.main(["export", *common, "--format", "halo", "--out", str(tmp_path / "halo"), "--splits", "train", "eval"])
     assert len(evaluate.load_jsonl(tmp_path / "halo" / "eval.jsonl")) == len(eval_items)

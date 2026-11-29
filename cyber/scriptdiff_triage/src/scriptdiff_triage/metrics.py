@@ -26,6 +26,7 @@ class ScoredItem:
     components: dict[str, float | None]
     score: float
     slices: dict[str, str]
+    allow_reward: float = 0.0  # what answering benign with no action earns on this item
 
 
 def scored_item(
@@ -35,11 +36,14 @@ def scored_item(
     breakdown: RewardBreakdown,
     slices: dict[str, str],
     score: float | None = None,
+    allow_reward: float = 0.0,
 ) -> ScoredItem:
     predicted = breakdown.predicted_verdict or NO_VERDICT
     if score is None:
         score = {"malicious": 1.0, "suspicious": 0.5}.get(predicted, 0.0)
-    return ScoredItem(item_id, group, gold, predicted, breakdown.total, dict(breakdown.components), score, slices)
+    return ScoredItem(
+        item_id, group, gold, predicted, breakdown.total, dict(breakdown.components), score, slices, allow_reward
+    )
 
 
 def macro_f1(items: Sequence[ScoredItem]) -> float:
@@ -88,9 +92,23 @@ def _mean_component(items: Sequence[ScoredItem], name: str, gold: str | None = N
     return sum(values) / len(values) if values else None
 
 
+def skill_over_allow_all(items: Sequence[ScoredItem]) -> float | None:
+    """Mean reward rescaled so that a reviewer who lets every release through scores 0 and a perfect one scores 1.
+    Most releases are benign, so letting everything through earns a high mean reward while catching nothing; this is
+    the share of the remaining headroom a system takes. Negative means worse than no review. ``None`` where letting
+    everything through is already perfect (no malicious item)."""
+    if not items:
+        return None
+    floor = sum(item.allow_reward for item in items) / len(items)
+    if floor >= 1.0:
+        return None
+    return (sum(item.reward for item in items) / len(items) - floor) / (1.0 - floor)
+
+
 METRICS: dict[str, Callable[[Sequence[ScoredItem]], float | None]] = {
     "macro_f1": macro_f1,
     "mean_reward": lambda items: sum(item.reward for item in items) / len(items) if items else None,
+    "skill_over_allow_all": skill_over_allow_all,
     "malicious_recall": lambda items: _rate(items, "malicious", ("malicious",)),
     "malicious_caught": lambda items: _rate(items, "malicious", ("malicious", "suspicious")),
     "false_quarantine_rate": lambda items: _rate(items, "benign", ("malicious",)),

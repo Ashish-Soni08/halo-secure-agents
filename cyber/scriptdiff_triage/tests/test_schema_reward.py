@@ -97,6 +97,14 @@ def test_unparseable_replies_score_zero(text):
     assert result.objective == 0.0 and result.penalty == 0.0
 
 
+def test_two_answers_in_one_reply_score_zero():
+    # A reply that gives both verdicts cannot be read as either.
+    both = reply("benign", "no_action", (), (), behaviour="none") + "\n" + reply()
+    assert parse_answer(both) is None
+    assert score_reply(both, MALICIOUS).total == 0.0
+    assert score_reply(both, BENIGN).total == 0.0
+
+
 def test_objective_and_penalty_split_the_total():
     miss = score_reply(reply("benign", "no_action", (), (), behaviour="none"), MALICIOUS)
     assert miss.objective == 0.0

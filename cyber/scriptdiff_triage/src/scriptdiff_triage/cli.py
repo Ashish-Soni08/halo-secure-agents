@@ -3,16 +3,19 @@
 import argparse
 import json
 import logging
+import platform
 import shutil
+from datetime import datetime, timezone
 from pathlib import Path
 
-from scriptdiff_triage import assemble, baseline, collect, evaluate, export
+from scriptdiff_triage import __version__, assemble, baseline, collect, evaluate, export
 from scriptdiff_triage.cluster import cluster_report, cluster_sketches
 from scriptdiff_triage.sources import datadog
 
 DEFAULT_MANIFEST = "data/manifest.json"
 HEADLINE_METRICS = (
     "mean_reward",
+    "skill_over_allow_all",
     "macro_f1",
     "malicious_caught",
     "malicious_recall",
@@ -140,6 +143,12 @@ def _headline(result: dict) -> dict:
 def _baseline(args: argparse.Namespace) -> None:
     items = _load_split(args)
     results = {}
+    for check in baseline.GRADER_CHECKS:
+        replies = baseline.grader_check_replies(items, check)
+        results[check] = evaluate.evaluate(items, replies, resamples=args.resamples)
+    reference = results["reference_answer"]["metrics"]["mean_reward"]["value"]
+    if abs(reference - 1.0) > 1e-9:
+        raise SystemExit(f"the reference answers earn {reference:.6f}, not 1: the labels and the reward disagree")
     for rule in baseline.RULES:
         results[rule] = evaluate.evaluate(items, baseline.rule_replies(items, rule), resamples=args.resamples)
     if not args.rules_only:
@@ -168,10 +177,17 @@ def _baseline(args: argparse.Namespace) -> None:
 def _evaluate(args: argparse.Namespace) -> None:
     items = _load_split(args)
     scores: dict[str, float] = {}
+    run: dict = {
+        "package_version": __version__,
+        "python": platform.python_version(),
+        "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "seal_checked": not args.no_verify,
+    }
     if args.predictions:
         replies, scores = evaluate.load_predictions(Path(args.predictions))
+        run["predictions"] = Path(args.predictions).name
     elif args.base_url and args.model:
-        replies = evaluate.query_endpoint(
+        replies, record = evaluate.query_endpoint(
             items,
             args.base_url,
             args.model,
@@ -180,6 +196,7 @@ def _evaluate(args: argparse.Namespace) -> None:
             api_key_env=args.api_key_env,
             concurrency=args.concurrency,
         )
+        run.update(record, endpoint=args.base_url)
         if args.save_replies:
             evaluate.write_jsonl(
                 Path(args.save_replies), ({"id": item_id, "replies": votes} for item_id, votes in replies.items())
@@ -187,10 +204,11 @@ def _evaluate(args: argparse.Namespace) -> None:
     else:
         raise SystemExit("give --predictions, or --base-url and --model")
     result = evaluate.evaluate(items, replies, scores or None, resamples=args.resamples)
-    result = {"split": args.split, "system": args.model or Path(args.predictions).name, **result}
+    result = {"split": args.split, "system": args.model or Path(args.predictions).name, "run": run, **result}
     if args.out:
         Path(args.out).write_text(json.dumps(result, indent=1) + "\n")
-    print(json.dumps({"items": result["items"], "metrics": result["metrics"]}, indent=1))
+    shown = {name: result[name] for name in ("items", "metrics", "vote_consistency") if name in result}
+    print(json.dumps(shown, indent=1))
 
 
 def _export(args: argparse.Namespace) -> None:

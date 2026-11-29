@@ -15,6 +15,26 @@ on top of [Halo](https://github.com/whitecircle/halo).
 and sealed. No model has been evaluated or trained on it yet, and the Halo training recipes have not run on a GPU.
 Nothing is published on Hugging Face yet; the release files are prepared in [`hub/`](hub/).
 
+## What a score claims
+
+**The claim.** A model that scores well can read the diff of one npm release against its predecessor and say whether
+the release carries a supply-chain compromise of the kinds seen in public incidents from late 2024 to late 2026, name
+the hunks that carry it, and choose between letting it through, escalating and quarantining, at a stated
+false-quarantine rate.
+
+**What a score does not claim.**
+
+- That the model catches a new kind of attack. The eval holds out whole campaigns, but 152 of its 189 hijacks steal
+  credentials and 65 descend from one worm family that train also holds.
+- That the model works as an agent. An episode is one answer over a shortened diff (or a few `view_hunk` calls). It
+  does not install, run or sandbox anything, and it never sees the rest of the package.
+- That the model reads code outside npm, or reviews a first release with no predecessor.
+- That the model did not know the incident already. See the limits below on package names.
+- Anything about `suspicious` as a gold label, card skimmers or fingerprinting: the eval has no such item.
+
+How the task stands against Hugging Face's guide to building an agentic evaluation is listed in
+[`EVAL_CHECKLIST.md`](EVAL_CHECKLIST.md).
+
 ## Why this task
 
 Most of what runs in a web page or a build is code someone else wrote, updated without review. The attacks that
@@ -41,7 +61,7 @@ files. Long hunks are shortened the same way for every item, whatever its label.
 | Field | Values |
 | --- | --- |
 | `verdict` | `benign`, `suspicious`, `malicious` |
-| `action` | `allow` for benign, `escalate_to_human` for suspicious, `quarantine_and_block` for malicious |
+| `action` | `no_action` for benign, `escalate_to_human` for suspicious, `quarantine` for malicious |
 | `evidence_hunks` | ids of the hunks that carry the harmful change, for example `["H2"]` |
 | `exfil_endpoints` | hosts the harmful code sends data to or loads code from, as the diff shows them |
 | `behaviour` | `card_skimmer`, `credential_theft`, `wallet_swap`, `remote_loader`, `cryptominer`, `install_hook`, `fingerprinting`, `none` |
@@ -69,7 +89,11 @@ R = 0.45 verdict + 0.25 evidence + 0.15 endpoints + 0.10 behaviour + 0.05 format
 - An action that contradicts the verdict caps the reward at 0. An unparseable reply scores 0.
 
 Three items in four are benign, so a policy that always answers `benign` scores 0.634 on the eval split while catching
-nothing. Always report the reward beside the share of malicious releases caught; the baselines below do.
+nothing. Two things keep that from passing as a result:
+
+- **Skill over allow-all** rescales the mean reward so that letting every release through scores 0 and a perfect
+  answer scores 1: `(R - R_allow) / (1 - R_allow)`. A negative value is worse than no review at all.
+- Always report the reward beside the share of malicious releases caught; the baselines below do.
 
 ## Data
 
@@ -167,6 +191,30 @@ only when they were measured on the same items. The seal makes the split **froze
 every item is rebuilt from public data, and the planned Hugging Face release is gated but readable by anyone who
 accepts its terms. A model trained on the eval items would not be caught by the seal.
 
+## Checks on the grader
+
+Before any model is scored, the grader itself has to behave. `scriptdiff baseline` runs these three checks first and
+stops if the first one fails.
+
+| Check | What it answers | Mean reward on train / dev / eval | Must be |
+| --- | --- | ---: | --- |
+| Reference answer | The answer built from each item's own label | 1.000 / 1.000 / 1.000 | exactly 1 on every item |
+| No answer | An empty reply | 0.000 / 0.000 / 0.000 | 0 |
+| Escalate and cite everything | `suspicious`, every hunk as evidence, every rewritten host, the most common behaviour | 0.209 / 0.208 / 0.192 | far below letting everything through |
+
+- The reference answers earn exactly 1.0 on all 1,988 items, so no label is unreachable under the reward.
+- Hedging does not pay: escalating everything while citing everything earns 0.192 on the eval, against 0.634 for
+  letting everything through.
+- The tests in `tests/test_schema_reward.py` attack the grader directly: an answer that lists every URL on a benign
+  item, evidence named beside a wrong verdict, an action that contradicts the verdict, two JSON objects in one reply,
+  text around the JSON, and a rationale over budget.
+- **The do-nothing reviewer is the one check the raw reward fails.** Letting every release through earns 0.634, not 0,
+  because most releases are benign. That is why skill over allow-all is reported beside it and why a result without
+  the share of malicious releases caught should not be trusted.
+
+Not done yet: no model has been run, so no transcript has been read for a pass that came from a shortcut or a fail
+that came from the harness. Do that on the first run, before quoting a number.
+
 ## Baselines that never read the code
 
 A split built from real incidents carries surface cues: most hijacks add an install hook and a large obfuscated
@@ -174,21 +222,22 @@ file, and most ordinary releases do neither. These baselines measure how far suc
 has to beat them to show it reads what the code does. Intervals are 95% bootstrap intervals that resample whole
 package families.
 
-| Baseline | Mean reward | Macro F1 | Malicious caught | False quarantine | False escalation | Recall at 1% false quarantine |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Always benign | 0.634 [0.480, 0.704] | 0.429 [0.392, 0.444] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
-| Always suspicious | 0.123 [0.100, 0.170] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] |
-| Always malicious | 0.014 [-0.022, 0.091] | 0.200 [0.168, 0.262] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
-| Rule: install hook or new host | 0.730 [0.663, 0.767] | 0.792 [0.701, 0.862] | 0.640 [0.422, 0.823] | 0.079 [0.047, 0.109] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
-| Rule: obfuscated or install hook | 0.792 [0.711, 0.845] | 0.852 [0.737, 0.931] | 0.630 [0.398, 0.823] | 0.005 [0.000, 0.013] | 0.000 [0.000, 0.000] | 0.630 [0.000, 0.822] |
-| Logistic regression on the five slice tags | 0.741 [0.674, 0.780] | 0.802 [0.710, 0.872] | 0.640 [0.422, 0.823] | 0.067 [0.039, 0.092] | 0.000 [0.000, 0.000] | 0.624 [0.383, 0.822] |
-| Logistic regression on tokens of added lines | 0.713 [0.580, 0.778] | 0.686 [0.547, 0.812] | 0.312 [0.127, 0.540] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.540 [0.284, 0.734] |
+| Baseline | Mean reward | Skill over allow-all | Macro F1 | Malicious caught | False quarantine | False escalation | Recall at 1% false quarantine |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Always benign | 0.634 [0.480, 0.704] | 0.000 [0.000, 0.000] | 0.429 [0.392, 0.444] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+| Always suspicious | 0.123 [0.100, 0.170] | -1.397 [-2.040, -0.598] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] |
+| Always malicious | 0.014 [-0.022, 0.091] | -1.695 [-2.454, -0.751] | 0.200 [0.168, 0.262] | 1.000 [1.000, 1.000] | 1.000 [1.000, 1.000] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+| Rule: install hook or new host | 0.730 [0.663, 0.767] | 0.262 [0.100, 0.428] | 0.792 [0.701, 0.862] | 0.640 [0.422, 0.823] | 0.079 [0.047, 0.109] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] |
+| Rule: obfuscated or install hook | 0.792 [0.711, 0.845] | 0.432 [0.259, 0.578] | 0.852 [0.737, 0.931] | 0.630 [0.398, 0.823] | 0.005 [0.000, 0.013] | 0.000 [0.000, 0.000] | 0.630 [0.000, 0.822] |
+| Logistic regression on the five slice tags | 0.741 [0.674, 0.780] | 0.291 [0.130, 0.448] | 0.802 [0.710, 0.872] | 0.640 [0.422, 0.823] | 0.067 [0.039, 0.092] | 0.000 [0.000, 0.000] | 0.624 [0.383, 0.822] |
+| Logistic regression on tokens of added lines | 0.713 [0.580, 0.778] | 0.217 [0.084, 0.379] | 0.686 [0.547, 0.812] | 0.312 [0.127, 0.540] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.540 [0.284, 0.734] |
 
 How to read it:
 
 - **Always benign earns 0.634** because three items in four are benign. It catches nothing, so read mean reward
   beside the share of malicious releases caught.
-- **The best surface rule earns 0.792** and catches 63% of the malicious releases at a 0.5% false-quarantine rate. It
+- **The best surface rule earns 0.792**, a skill of 0.43, and catches 63% of the malicious releases at a 0.5%
+  false-quarantine rate. That is the number a model has to beat. It
   catches every eval campaign that ships an install hook or an obfuscated file, and almost none of the campaigns that
   add a plain file or a single dependency: 3% of the Mastra releases, none of the Miasma releases that run through
   `binding.gyp`, none of the MemTensor releases.
@@ -205,7 +254,7 @@ How to read it:
 cd cyber/scriptdiff_triage
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,baseline]"
-pytest                                   # 68 tests; the 12 Halo tests are skipped unless Halo is importable
+pytest                                   # 72 tests; the 12 Halo tests are skipped unless Halo is importable
 ```
 
 The package has no runtime dependencies. `baseline` adds scikit-learn for the two logistic baselines.
@@ -214,7 +263,7 @@ With the built split files in a directory (`train.jsonl`, `dev.jsonl`, `eval.jso
 
 ```bash
 scriptdiff verify   --data /data/scriptdiff                       # every split against data/manifest.json
-scriptdiff baseline --data /data/scriptdiff --split eval          # rule and surface-cue baselines
+scriptdiff baseline --data /data/scriptdiff --split eval          # grader checks, then the surface-cue baselines
 scriptdiff evaluate --data /data/scriptdiff --split eval \
     --base-url http://localhost:8000/v1 --model my-model \
     --votes 5 --save-replies replies.jsonl --out results.json     # any OpenAI-compatible endpoint
@@ -225,9 +274,18 @@ scriptdiff export   --data /data/scriptdiff --format halo --out /data/scriptdiff
 
 `results.json` holds every metric with its interval, the same metrics by slice (campaign, behaviour, size, opacity,
 install hook, new host, label quality, and whether train holds a campaign of the same lineage), one record per item
-and the split digest. The headline numbers are mean reward, macro F1, the share of malicious releases caught
-(quarantined or escalated), the false-quarantine rate, and recall at a 1% false-quarantine rate. That last one needs a
-ranking, so ask for several votes per item.
+and the split digest. The headline numbers are mean reward, skill over allow-all, macro F1, the share of malicious
+releases caught (quarantined or escalated), the false-quarantine rate, and recall at a 1% false-quarantine rate. That
+last one needs a ranking, so ask for several votes per item.
+
+It also holds what someone needs to repeat or audit the run:
+
+- `run`: the package version, the date, the model name and endpoint, votes, both temperatures, the token budget, a
+  digest of the system prompt, request and failure counts, and the tokens the server reported.
+- `vote_consistency` (with two or more votes): the share of items where the first reply, any reply and every reply
+  makes the right call. A model that is right once in five tries and a model that is right five times in five are
+  different reviewers; report both ends.
+- Keep the file `--save-replies` writes. It is the trace of the run: every raw reply, by item id.
 
 ## Rebuilding the data
 
@@ -261,6 +319,8 @@ recipes for gpt-oss-20b and Gemma 4, and what has and has not been tested are in
 
 ## Limits to keep in mind
 
+- **No model has been scored and no person has been timed on it.** There is no model result, no reading of
+  transcripts and no human expert baseline yet, so nothing here shows how hard the eval is for a capable reviewer.
 - **It is small.** 1,159 train, 73 dev and 756 eval items, against a planned 3,000 and 600. The source holds 1,356
   usable hijacked releases, but 773 of them belong to two worms, and a campaign is capped so that it cannot decide a
   score.
@@ -289,6 +349,29 @@ recipes for gpt-oss-20b and Gemma 4, and what has and has not been tested are in
 - **Labels are campaign-level and hand-curated once.** A behaviour tag describes the campaign's payload as public
   reports describe it, not a per-release analysis.
 
+## Versions, corrections and refresh
+
+**Versions.** The data version is the pair of the package version and the eval split digest. `results.json` records
+both, so a score always names its exact test set.
+
+| Version | Date | Eval digest (first 12) | Change | Earlier scores |
+| --- | --- | --- | --- | --- |
+| 0.1.0 | 2026-11-29 | `2e695d56...` | First sealed build: 1,159 train, 73 dev, 756 eval. | none exist |
+
+**Reporting a problem.** Open an issue on this repository
+([issues](https://github.com/Ashish-Soni08/halo-secure-agents/issues)) with the item id and what is wrong: a benign
+label on a harmful release, an evidence hunk that is not injected, a host that should be scored, a reply the grader
+scored wrongly. Do not paste diff content or live attacker hosts into an issue; the item id is enough.
+
+**How a correction is made.** A fixed label or a grader change gives a new manifest and a new row in the table above.
+The row names the affected items and says whether earlier scores stay comparable. Items are never edited in place
+under an old digest: the eval runner would refuse them.
+
+**Refresh.** The eval items are rebuilt from public data and their incidents were widely reported, so the split will
+leak into training data over time. The intended rule: when the upstream source holds at least five new campaigns
+later than the current eval's last publish day (2026-09-23), cut a new eval from them under a new version and move
+the retired eval into train. No date is promised for this; it depends on new incidents being published.
+
 ## Safety rules of this project
 
 - Only detection and triage are trained. No malicious code is written for this dataset: every positive is a sample
@@ -315,6 +398,7 @@ src/scriptdiff_triage/
   baseline.py      rule and surface-cue baselines  export.py   Halo, SFT and DPO views
   halo_env.py      the Halo environment            cli.py      the scriptdiff command
 data/              campaigns.json, browser_libs.txt, manifest.json, build_report.json, baselines.json
+EVAL_CHECKLIST.md  the task against Hugging Face's guide to agentic evaluations
 halo/              registry patch, two training recipes, run notes
 hub/               Hugging Face release files (prepared, not published)
 tests/

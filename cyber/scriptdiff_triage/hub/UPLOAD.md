@@ -51,8 +51,16 @@ the malicious releases for the environment's tool mode, and it can be rebuilt fr
 6. For each evaluated model, copy `eval_results_template.yaml` to `.eval_results/scriptdiff-triage.yaml` in the
    model repository and fill it from `results.json`.
 
+7. Publish the traces beside the scores. For each run, put `results.json` and the `--save-replies` file in a second
+   dataset repository (`<hub-user>/scriptdiff-triage-runs`, one folder per model) and point the result's `source.url`
+   at it. Read the replies first: a rationale may quote a line of a diff. Gate that repository the same way if any
+   reply does.
+
 ## Before publishing, decide
 
+- Whether the test split should live in its own repository behind manual approval, with train and dev in a second
+  one that approves automatically. Hugging Face's guide to agentic evaluations recommends keeping active test items
+  apart; the cost is two repositories and two revisions to pin.
 - Whether the test split should stay behind manual approval while the competition runs.
 - Whether to ask Hugging Face to add the dataset to the benchmark allow-list, which the leaderboard needs (the
   feature is in beta).

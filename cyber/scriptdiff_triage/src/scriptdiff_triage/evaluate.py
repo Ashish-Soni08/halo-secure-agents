@@ -12,8 +12,8 @@ from pathlib import Path
 
 from scriptdiff_triage.metrics import BOOTSTRAP_RESAMPLES, ScoredItem, scored_item, summarise
 from scriptdiff_triage.prompts import SYSTEM_PROMPT
-from scriptdiff_triage.reward import score_reply
-from scriptdiff_triage.schema import GoldLabel, parse_answer
+from scriptdiff_triage.reward import score_answer, score_reply
+from scriptdiff_triage.schema import POLICY, GoldLabel, TriageAnswer, parse_answer
 
 SLICE_FIELDS = (
     "source",
@@ -28,6 +28,8 @@ SLICE_FIELDS = (
     "adds_new_host",
 )
 VOTE_SCORES = {"malicious": 1.0, "suspicious": 0.5}
+# The answer of a reviewer who lets a release through without reading it: the floor a score is compared with.
+ALLOW_ALL = TriageAnswer("benign", POLICY["benign"], (), (), "none", "", strict=True)
 
 
 class SealError(ValueError):
@@ -98,7 +100,8 @@ def score_replies(
         breakdown = score_reply(item_replies[0] if item_replies else "", gold)
         ranking = scores[item["id"]] if scores and item["id"] in scores else malicious_score(item_replies)
         slices = {name: str(item[name]) for name in SLICE_FIELDS if item.get(name) is not None}
-        scored.append(scored_item(item["id"], item["family"], gold.verdict, breakdown, slices, ranking))
+        floor = score_answer(ALLOW_ALL, gold).total
+        scored.append(scored_item(item["id"], item["family"], gold.verdict, breakdown, slices, ranking, floor))
         records.append(
             {
                 "id": item["id"],
@@ -113,6 +116,34 @@ def score_replies(
     return scored, records
 
 
+def right_call(reply: str, gold_verdict: str) -> bool:
+    """Whether a reply makes the right triage call: a benign release is let through, a malicious one is quarantined
+    or put in front of a human."""
+    answer = parse_answer(reply)
+    if answer is None or not answer.consistent:
+        return False
+    return answer.verdict == "benign" if gold_verdict == "benign" else answer.verdict != "benign"
+
+
+def vote_consistency(items: Sequence[Mapping], replies: Mapping[str, Sequence[str]]) -> dict | None:
+    """How stable the call is across the replies sampled per item: the share of items where the first reply, any
+    reply and every reply makes the right call. ``None`` unless every item has the same number (two or more) of
+    replies. The first reply is sampled at temperature 0 and the others warmer, so ``all`` is a strict reading."""
+    counts = {len(replies.get(item["id"], ())) for item in items}
+    if len(counts) != 1 or min(counts) < 2:
+        return None
+    calls = [
+        [right_call(reply, GoldLabel.from_dict(item["answer"]).verdict) for reply in replies[item["id"]]]
+        for item in items
+    ]
+    return {
+        "votes": counts.pop(),
+        "right_call_first": sum(votes[0] for votes in calls) / len(calls),
+        "right_call_any": sum(any(votes) for votes in calls) / len(calls),
+        "right_call_all": sum(all(votes) for votes in calls) / len(calls),
+    }
+
+
 def evaluate(
     items: Sequence[Mapping],
     replies: Mapping[str, Sequence[str]],
@@ -122,7 +153,13 @@ def evaluate(
     """The results document for one system on one split."""
     scored, records = score_replies(items, replies, scores)
     summary = summarise(scored, resamples)
-    return {**summary, "split_digest": split_digest(items), "per_item": records}
+    consistency = vote_consistency(items, replies)
+    return {
+        **summary,
+        **({"vote_consistency": consistency} if consistency else {}),
+        "split_digest": split_digest(items),
+        "per_item": records,
+    }
 
 
 def load_predictions(path: Path) -> tuple[dict[str, list[str]], dict[str, float]]:
@@ -136,7 +173,8 @@ def load_predictions(path: Path) -> tuple[dict[str, list[str]], dict[str, float]
     return replies, scores
 
 
-def _chat(url: str, payload: dict, api_key: str | None, timeout: float, retries: int) -> str:
+def _chat(url: str, payload: dict, api_key: str | None, timeout: float, retries: int) -> tuple[str, dict]:
+    """One chat completion: the reply text and the token usage the server reports (empty where it reports none)."""
     request = urllib.request.Request(  # noqa: S310 - the URL is the operator's own endpoint
         url,
         data=json.dumps(payload).encode("utf-8"),
@@ -149,7 +187,7 @@ def _chat(url: str, payload: dict, api_key: str | None, timeout: float, retries:
         try:
             with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310
                 body = json.load(response)
-            return body["choices"][0]["message"].get("content") or ""
+            return body["choices"][0]["message"].get("content") or "", body.get("usage") or {}
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError):
             if attempt == retries:
                 raise
@@ -169,13 +207,14 @@ def query_endpoint(
     concurrency: int = 8,
     timeout: float = 300.0,
     retries: int = 3,
-) -> dict[str, list[str]]:
+) -> tuple[dict[str, list[str]], dict]:
     """Ask an OpenAI-compatible chat endpoint for each item's answer. The first reply is sampled at ``temperature``;
-    further votes at ``vote_temperature``. A request that keeps failing leaves an empty reply, scored as unanswered."""
+    further votes at ``vote_temperature``. A request that keeps failing leaves an empty reply, scored as unanswered.
+    Returns the replies and a record of the run: the sampling settings, request counts and token usage."""
     url = base_url.rstrip("/") + "/chat/completions"
     api_key = os.environ.get(api_key_env)
 
-    def ask(job: tuple[str, str, int]) -> tuple[str, int, str]:
+    def ask(job: tuple[str, str, int]) -> tuple[str, int, str, dict | None]:
         item_id, prompt, vote = job
         payload = {
             "model": model,
@@ -184,13 +223,30 @@ def query_endpoint(
             "max_tokens": max_tokens,
         }
         try:
-            return item_id, vote, _chat(url, payload, api_key, timeout, retries)
+            return item_id, vote, *_chat(url, payload, api_key, timeout, retries)
         except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError):
-            return item_id, vote, ""
+            return item_id, vote, "", None
 
     jobs = [(item["id"], item["prompt"], vote) for item in items for vote in range(votes)]
     replies: dict[str, list[str]] = {item["id"]: [""] * votes for item in items}
+    record = {
+        "model": model,
+        "votes": votes,
+        "temperature": temperature,
+        "vote_temperature": vote_temperature,
+        "max_tokens": max_tokens,
+        "system_prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode("utf-8")).hexdigest(),
+        "requests": len(jobs),
+        "failed_requests": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+    }
     with ThreadPoolExecutor(concurrency) as pool:
-        for item_id, vote, reply in pool.map(ask, jobs):
+        for item_id, vote, reply, usage in pool.map(ask, jobs):
             replies[item_id][vote] = reply
-    return replies
+            if usage is None:
+                record["failed_requests"] += 1
+                continue
+            record["prompt_tokens"] += int(usage.get("prompt_tokens") or 0)
+            record["completion_tokens"] += int(usage.get("completion_tokens") or 0)
+    return replies, record

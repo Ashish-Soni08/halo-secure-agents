@@ -161,6 +161,53 @@ def test_evaluate_scores_replies_and_missing_answers():
     assert result["slices"]["source"]["release"]["accuracy"] == 1.0
 
 
+def test_grader_checks_reference_no_answer_and_hedging():
+    items = [make_item(n, "malicious" if n % 4 == 0 else "benign") for n in range(16)]
+
+    def mean_reward(check: str) -> float:
+        replies = baseline.grader_check_replies(items, check)
+        return evaluate.evaluate(items, replies, resamples=0)["metrics"]["mean_reward"]["value"]
+
+    assert mean_reward("reference_answer") == pytest.approx(1.0)
+    assert mean_reward("no_answer") == 0.0
+    # Escalating everything and citing every hunk earns less than letting everything through, and far less than 1.
+    assert mean_reward("escalate_and_cite_everything") < 0.3
+    cited = json.loads(baseline.cite_everything_reply({"prompt": "@@ H1 @@ a.js\n+x('a.sdt.invalid')\n@@ H2 @@ b"}))
+    assert (cited["evidence_hunks"], cited["exfil_endpoints"]) == (["H1", "H2"], ["a.sdt.invalid"])
+
+
+def test_skill_is_zero_for_letting_everything_through_and_one_for_the_reference():
+    items = [make_item(n, "malicious" if n % 4 == 0 else "benign") for n in range(16)]
+
+    def skill(replies: dict) -> float:
+        return evaluate.evaluate(items, replies, resamples=0)["metrics"]["skill_over_allow_all"]["value"]
+
+    assert skill(baseline.rule_replies(items, "always_benign")) == pytest.approx(0.0)
+    assert skill(baseline.grader_check_replies(items, "reference_answer")) == pytest.approx(1.0)
+    assert skill(baseline.rule_replies(items, "always_malicious")) < 0.0  # worse than no review
+    benign_only = [item for item in items if json.loads(item["answer"])["verdict"] == "benign"]
+    result = evaluate.evaluate(benign_only, baseline.rule_replies(benign_only, "always_benign"), resamples=0)
+    assert result["metrics"]["skill_over_allow_all"]["value"] is None  # no headroom without a malicious item
+
+
+def test_vote_consistency_counts_first_any_and_all_right_calls():
+    items = [make_item(0, "malicious"), make_item(1, "benign"), make_item(2, "benign")]
+    right, miss, escalate = (baseline.verdict_reply(v) for v in ("malicious", "benign", "suspicious"))
+    replies = {
+        items[0]["id"]: [escalate, right, miss],  # escalating a malicious release is still the right call
+        items[1]["id"]: [miss, miss, miss],  # "benign" is right here
+        items[2]["id"]: [escalate, miss, "not an answer"],
+    }
+    assert evaluate.vote_consistency(items, replies) == {
+        "votes": 3,
+        "right_call_first": pytest.approx(2 / 3),
+        "right_call_any": pytest.approx(1.0),
+        "right_call_all": pytest.approx(1 / 3),
+    }
+    assert evaluate.vote_consistency(items, {item["id"]: [right] for item in items}) is None
+    assert "vote_consistency" not in evaluate.evaluate(items, {}, resamples=0)
+
+
 def test_votes_rank_items_for_the_threshold_metric():
     replies = [baseline.verdict_reply("malicious"), baseline.verdict_reply("suspicious"), "not an answer", ""]
     assert evaluate.malicious_score(replies) == pytest.approx((1.0 + 0.5) / 4)

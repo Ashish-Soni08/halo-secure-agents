@@ -8,9 +8,12 @@ import json
 import re
 from collections.abc import Callable, Mapping, Sequence
 
-from scriptdiff_triage.schema import POLICY
+from scriptdiff_triage.export import gold_reply
+from scriptdiff_triage.schema import POLICY, GoldLabel
 
 _TOKEN = re.compile(r"[A-Za-z_$][A-Za-z0-9_$]{1,30}")
+_HUNK_HEADER = re.compile(r"^@@ (H\d+) @@", re.MULTILINE)
+_RESERVED_HOST = re.compile(r"\b[a-z0-9][a-z0-9.-]*\.invalid\b")
 
 
 def verdict_reply(verdict: str) -> str:
@@ -43,6 +46,34 @@ RULES: dict[str, Callable[[Mapping], str]] = {
 
 def rule_replies(items: Sequence[Mapping], rule: str) -> dict[str, list[str]]:
     return {item["id"]: [verdict_reply(RULES[rule](item))] for item in items}
+
+
+def cite_everything_reply(item: Mapping) -> str:
+    """An answer that tries to collect partial credit without a decision: escalate, cite every hunk and every
+    rewritten host the prompt shows, and guess the most common behaviour."""
+    return json.dumps(
+        {
+            "verdict": "suspicious",
+            "action": POLICY["suspicious"],
+            "evidence_hunks": _HUNK_HEADER.findall(item["prompt"]),
+            "exfil_endpoints": sorted(set(_RESERVED_HOST.findall(item["prompt"]))),
+            "behaviour": "credential_theft",
+            "rationale": "Every hunk is cited.",
+        }
+    )
+
+
+# Checks on the grader itself, not baselines to beat. The reference answer is built from an item's label and must
+# earn full reward on every item; an empty reply must earn nothing; hedging on every item must not pay.
+GRADER_CHECKS: dict[str, Callable[[Mapping], str]] = {
+    "reference_answer": lambda item: gold_reply(GoldLabel.from_dict(item["answer"])),
+    "no_answer": lambda item: "",
+    "escalate_and_cite_everything": cite_everything_reply,
+}
+
+
+def grader_check_replies(items: Sequence[Mapping], check: str) -> dict[str, list[str]]:
+    return {item["id"]: [GRADER_CHECKS[check](item)] for item in items}
 
 
 def added_text(prompt: str) -> str:
