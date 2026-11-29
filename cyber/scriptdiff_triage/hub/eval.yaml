@@ -1,0 +1,16 @@
+# Benchmark registration for the Hugging Face Hub (https://huggingface.co/docs/hub/eval-results).
+# It goes in the root of the dataset repository. The Hub validates it at push time; the benchmark allow-list is in
+# beta, so the leaderboard appears only once Hugging Face has added the dataset.
+name: ScriptDiff Triage
+description: >
+  Triage of third-party script release diffs for supply-chain compromise. A model reads the diff between an npm
+  release and its last known-good release and returns a verdict (benign, suspicious, malicious), the action to take,
+  the hunks that carry the harmful change, the hosts it talks to and a behaviour tag. Malicious items are real
+  hijacked releases with attacker hosts rewritten to reserved names; benign items are ordinary releases of the same
+  packages. The test split holds out whole attack campaigns first seen in 2026 and every package family they touched.
+  The reported value is the mean programmatic reward in [-0.45, 1] from `scriptdiff evaluate`.
+
+tasks:
+  - id: scriptdiff_triage
+    config: default
+    split: test

@@ -1,0 +1,11 @@
+--- a/halo/environments/registry.py
++++ b/halo/environments/registry.py
+@@ -94,3 +94,8 @@ def _register_builtins():
+ 
+ 
+ _register_builtins()
++
++# ScriptDiff Triage (github.com/Ashish-Soni08/halo-secure-agents). Its module registers `scriptdiff_triage` when
++# imported; importing it here makes the type known in every process that builds environments, the Ray rollout
++# actors included. Last in the file because the module imports this registry back.
++import scriptdiff_triage.halo_env  # noqa: E402, F401

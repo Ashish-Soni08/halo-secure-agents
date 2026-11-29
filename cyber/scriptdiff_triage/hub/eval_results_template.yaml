@@ -1,0 +1,15 @@
+# Template for a model repository's `.eval_results/scriptdiff-triage.yaml`.
+# Fill it from the JSON that `scriptdiff evaluate --split eval --out results.json` writes:
+#   value    <- metrics.mean_reward.value
+#   revision <- the dataset repository's commit hash on the Hub
+#   notes    <- how the model was run, and the split digest from results.json so the score names its exact test set
+- dataset:
+    id: <hub-user>/scriptdiff-triage
+    task_id: scriptdiff_triage
+    revision: <dataset commit hash>
+  value: <mean reward>
+  date: "<YYYY-MM-DD>"
+  source:
+    url: https://github.com/Ashish-Soni08/halo-secure-agents
+    name: ScriptDiff Triage eval runner
+  notes: "single answer turn, no tools, temperature 0; split digest <first 12 hex of split_digest>"

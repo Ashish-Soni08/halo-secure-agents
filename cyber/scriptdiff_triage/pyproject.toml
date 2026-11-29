@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scriptdiff-triage"
+version = "0.1.0"
+description = "ScriptDiff Triage: a sealed eval and RL environment for triaging supply-chain script diffs"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Ashish Soni" }]
+dependencies = []
+
+[project.optional-dependencies]
+baseline = ["scikit-learn>=1.4"]
+dev = ["pytest>=8", "ruff>=0.6", "scikit-learn>=1.4"]
+
+[project.scripts]
+scriptdiff = "scriptdiff_triage.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+# Prompt and rationale text is prose kept on one line per sentence group.
+"src/scriptdiff_triage/prompts.py" = ["E501"]
+"src/scriptdiff_triage/export.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["halo: needs an importable Halo checkout (skipped when halo is not installed)"]
