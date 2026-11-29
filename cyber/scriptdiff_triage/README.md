@@ -254,10 +254,11 @@ How to read it:
 cd cyber/scriptdiff_triage
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,baseline]"
-pytest                                   # 72 tests; the 12 Halo tests are skipped unless Halo is importable
+pytest                                   # 77 tests; the 12 Halo tests are skipped unless Halo is importable
 ```
 
-The package has no runtime dependencies. `baseline` adds scikit-learn for the two logistic baselines.
+The package has no runtime dependencies. `baseline` adds scikit-learn for the two logistic baselines, and `claude`
+adds the Anthropic SDK for the batch route below.
 
 With the built split files in a directory (`train.jsonl`, `dev.jsonl`, `eval.jsonl`):
 
@@ -286,6 +287,35 @@ It also holds what someone needs to repeat or audit the run:
   makes the right call. A model that is right once in five tries and a model that is right five times in five are
   different reviewers; report both ends.
 - Keep the file `--save-replies` writes. It is the trace of the run: every raw reply, by item id.
+
+### Claude models through the batch API
+
+The OpenAI-style route above does not fit Anthropic's current models: they reject sampling parameters and set
+reasoning through their own fields. The batch route sends each item with the same system prompt and prompt, costs half
+the live price, and returns within a day (usually within an hour).
+
+```bash
+pip install -e ".[claude]"
+export ANTHROPIC_API_KEY=...                                       # or pass --api-key-env NAME
+
+scriptdiff claude-count   --data /data/scriptdiff --split eval \
+    --models claude-fable-5-2 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5      # free: exact input tokens
+scriptdiff claude-submit  --data /data/scriptdiff --split eval \
+    --model claude-opus-5-5 --reasoning low --out runs/opus-5-5.batch.json            # this step spends money
+scriptdiff claude-collect --batch runs/opus-5-5.batch.json \
+    --save-replies runs/opus-5-5.replies.jsonl --run-record runs/opus-5-5.run.json
+scriptdiff evaluate --data /data/scriptdiff --split eval \
+    --predictions runs/opus-5-5.replies.jsonl --run-record runs/opus-5-5.run.json --out runs/opus-5-5.results.json
+```
+
+- `--reasoning low` asks for adaptive thinking at low effort and works on every current model. `--reasoning off` works
+  only where the model allows it (Claude Sonnet 5.5 and Claude Haiku 5.5); Claude Fable 5.2 and Claude Opus 5.5 cannot
+  switch reasoning off, and the command refuses before sending anything.
+- **A refusal is kept as a refusal.** The items hold real malware excerpts, and the newer models run safety
+  classifiers on cyber content. A refused item is scored as unanswered and counted by category in the run record. No
+  other model answers in its place, so a score belongs to one model. Report the refusal count beside the score.
+- No JSON format is forced on the model, so the format term measures the same thing as for any other system.
+- `claude-submit` will not overwrite a batch record, which guards against paying for the same batch twice.
 
 ## Rebuilding the data
 
@@ -397,6 +427,7 @@ src/scriptdiff_triage/
   metrics.py       metrics and bootstrap           evaluate.py seal check, endpoint client, scoring
   baseline.py      rule and surface-cue baselines  export.py   Halo, SFT and DPO views
   halo_env.py      the Halo environment            cli.py      the scriptdiff command
+  claude_batch.py  Claude baselines through Anthropic's batch API
 data/              campaigns.json, browser_libs.txt, manifest.json, build_report.json, baselines.json
 EVAL_CHECKLIST.md  the task against Hugging Face's guide to agentic evaluations
 halo/              registry patch, two training recipes, run notes

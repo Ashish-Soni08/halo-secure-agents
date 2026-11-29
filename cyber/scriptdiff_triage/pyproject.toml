@@ -14,6 +14,7 @@ dependencies = []
 
 [project.optional-dependencies]
 baseline = ["scikit-learn>=1.4"]
+claude = ["anthropic>=2.14"]
 dev = ["pytest>=8", "ruff>=0.6", "scikit-learn>=1.4"]
 
 [project.scripts]

@@ -8,7 +8,7 @@ import shutil
 from datetime import datetime, timezone
 from pathlib import Path
 
-from scriptdiff_triage import __version__, assemble, baseline, collect, evaluate, export
+from scriptdiff_triage import __version__, assemble, baseline, claude_batch, collect, evaluate, export
 from scriptdiff_triage.cluster import cluster_report, cluster_sketches
 from scriptdiff_triage.sources import datadog
 
@@ -186,6 +186,8 @@ def _evaluate(args: argparse.Namespace) -> None:
     if args.predictions:
         replies, scores = evaluate.load_predictions(Path(args.predictions))
         run["predictions"] = Path(args.predictions).name
+        if args.run_record:
+            run.update(json.loads(Path(args.run_record).read_text()))
     elif args.base_url and args.model:
         replies, record = evaluate.query_endpoint(
             items,
@@ -209,6 +211,43 @@ def _evaluate(args: argparse.Namespace) -> None:
         Path(args.out).write_text(json.dumps(result, indent=1) + "\n")
     shown = {name: result[name] for name in ("items", "metrics", "vote_consistency") if name in result}
     print(json.dumps(shown, indent=1))
+
+
+def _claude_count(args: argparse.Namespace) -> None:
+    items = _load_split(args)
+    client = claude_batch.build_client(args.api_key_env)
+    for model in args.models:
+        print(json.dumps(claude_batch.count_tokens(client, items, model, args.concurrency)))
+
+
+def _claude_submit(args: argparse.Namespace) -> None:
+    out = Path(args.out)
+    if out.exists():
+        raise SystemExit(f"{out} already holds a batch record; collect that batch or choose another file")
+    items = _load_split(args)
+    # Refuse a setting the model cannot run before anything is sent.
+    claude_batch.reasoning_params(args.model, args.reasoning)
+    client = claude_batch.build_client(args.api_key_env)
+    record = claude_batch.submit(client, items, args.model, args.reasoning, args.max_tokens)
+    record.update(split=args.split, split_digest=evaluate.split_digest(items))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(record, indent=1) + "\n")
+    print(f"submitted {record['requests']} requests as {record['batch_id']}; record in {out}")
+
+
+def _claude_collect(args: argparse.Namespace) -> None:
+    record = json.loads(Path(args.batch).read_text())
+    collected = claude_batch.collect(claude_batch.build_client(args.api_key_env), record)
+    if collected is None:
+        print(f"{record['batch_id']} is still processing; try again later")
+        return
+    replies, run = collected
+    evaluate.write_jsonl(
+        Path(args.save_replies), ({"id": item_id, "replies": votes} for item_id, votes in replies.items())
+    )
+    Path(args.run_record).write_text(json.dumps(run, indent=1) + "\n")
+    print(json.dumps({name: run[name] for name in ("outcomes", "stop_reasons", "refusals")}, indent=1))
+    print(f"{len(replies)} replies in {args.save_replies}; score them with: scriptdiff evaluate --predictions")
 
 
 def _export(args: argparse.Namespace) -> None:
@@ -281,6 +320,7 @@ def build_parser() -> argparse.ArgumentParser:
     score = add_data("evaluate", _evaluate, "Score a predictions file, or a model behind a chat endpoint.")
     score.add_argument("--split", default="eval")
     score.add_argument("--predictions", help="JSONL of {id, reply} or {id, replies} rows.")
+    score.add_argument("--run-record", help="With --predictions: a JSON record of how the replies were made.")
     score.add_argument("--base-url", help="OpenAI-compatible endpoint, for example http://localhost:8000/v1.")
     score.add_argument("--model")
     score.add_argument("--votes", type=int, default=1, help="Replies sampled per item; more refine the ranking.")
@@ -290,6 +330,27 @@ def build_parser() -> argparse.ArgumentParser:
     score.add_argument("--save-replies", help="Write the collected replies here.")
     score.add_argument("--resamples", type=int, default=evaluate.BOOTSTRAP_RESAMPLES)
     score.add_argument("--out")
+
+    count = add_data("claude-count", _claude_count, "Count a split's input tokens for Claude models (free).")
+    count.add_argument("--split", default="eval")
+    count.add_argument("--models", nargs="+", required=True)
+    count.add_argument("--api-key-env", default="ANTHROPIC_API_KEY")
+    count.add_argument("--concurrency", type=int, default=4)
+
+    send = add_data("claude-submit", _claude_submit, "Submit a split to a Claude model as one batch. Spends money.")
+    send.add_argument("--split", default="eval")
+    send.add_argument("--model", required=True)
+    send.add_argument("--reasoning", default="low", choices=claude_batch.REASONING_LEVELS)
+    send.add_argument("--max-tokens", type=int, default=4096, help="Per reply; reasoning counts toward it.")
+    send.add_argument("--api-key-env", default="ANTHROPIC_API_KEY")
+    send.add_argument("--out", required=True, help="Where to write the batch record that claude-collect reads.")
+
+    fetch = stages.add_parser("claude-collect", help="Fetch a finished batch's replies and its run record.")
+    fetch.add_argument("--batch", required=True, help="The record claude-submit wrote.")
+    fetch.add_argument("--save-replies", required=True)
+    fetch.add_argument("--run-record", required=True)
+    fetch.add_argument("--api-key-env", default="ANTHROPIC_API_KEY")
+    fetch.set_defaults(handler=_claude_collect)
 
     views = add_data("export", _export, "Write training views of the splits.")
     views.add_argument("--format", required=True, choices=sorted(export.FORMATS))
