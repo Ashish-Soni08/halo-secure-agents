@@ -4,7 +4,7 @@
 
 Halo Secure Agents is my open-source workspace for the [White Circle Halo competition](https://whitecircle.com/halo/competition) (December 1 to 10, 2026). Every entry is built on [Halo](https://github.com/whitecircle/halo), White Circle's open post-training framework, together with the partner technology each track asks for.
 
-> **Status: planning.** The competition starts on December 1, 2026. This repository describes the planned work. No models have been trained and no results are reported yet. Results, configs and checkpoints will be added here as they are produced, with links to the matching Hugging Face releases.
+> **Status: planning, with the first task built.** The competition starts on December 1, 2026. [ScriptDiff Triage](cyber/scriptdiff_triage/) is built and tested; everything else below is planned work. No models have been trained and no model results are reported yet. Results, configs and checkpoints will be added here as they are produced, with links to the matching Hugging Face releases.
 
 ## Why this project
 
@@ -27,6 +27,7 @@ A model post-trained for defensive security work: writing secure code and triagi
 | Vulnerability triage | CVE to CWE classification and CVSS scoring built from NVD data (NVD CVE/CWE exports, CIRCL vulnerability scores, CVE-to-CWE sets). |
 | Fix generation | Vulnerable/fixed code pairs from CVEfixes. |
 | Preference and instruction data | CyberNative DPO v2, Fenrir v2.1 and the Trendyol cybersecurity instruction set. |
+| Supply-chain diff triage | [ScriptDiff Triage](cyber/scriptdiff_triage/): a sealed eval and a small Halo RL environment. The model reads the diff of a third-party script release and decides whether to ship, escalate or quarantine it. Built from real hijacked npm releases, with a fully programmatic reward. |
 | Held-out evaluation | [CTIBench](https://github.com/xashru/cti-bench) and [CyberMetric](https://github.com/cybermetric/CyberMetric), never trained on. CVE IDs that appear in CTIBench are filtered out of all training data. |
 
 Every dataset is checked for licence and content before use. Datasets with non-commercial licences are used for evaluation only, and offensive-operational material is excluded.
@@ -82,6 +83,7 @@ These come from lessons learned in my earlier agent-safety hackathon work:
 
 ```
 cyber/        datasets, recipes and evals for the cybersecurity model
+  scriptdiff_triage/   supply-chain script diff triage: dataset pipeline, sealed eval, Halo environment (built)
 collusion/    monitor, Defector environment, rewards and evals
 hf-release/   notes and tooling for the Hub-ready releases contribution
 dashboard/    Halo Lab dashboard

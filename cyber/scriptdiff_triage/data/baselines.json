@@ -1,0 +1,2776 @@
+{
+ "split": "eval",
+ "split_digest": "2e695d56e6e5aa1d84392cd4df6e0bcd753988e938727d481032b171381fc60b",
+ "systems": {
+  "reference_answer": {
+   "metrics": {
+    "mean_reward": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "macro_f1": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "malicious_caught": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "malicious_recall": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    }
+   }
+  },
+  "no_answer": {
+   "metrics": {
+    "mean_reward": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": -1.7324913892078069,
+     "ci95": [
+      -2.380298460073028,
+      -0.926510989010989
+     ]
+    },
+    "macro_f1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "malicious_caught": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "malicious_recall": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 0.0,
+      "mean_reward": 0.0
+     }
+    }
+   }
+  },
+  "escalate_and_cite_everything": {
+   "metrics": {
+    "mean_reward": {
+     "value": 0.1922905869435483,
+     "ci95": [
+      0.14714357540412512,
+      0.2861991036003273
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": -1.2070590161588461,
+     "ci95": [
+      -1.8871212925386989,
+      -0.3777648467266725
+     ]
+    },
+    "macro_f1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "malicious_caught": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "malicious_recall": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 0.0,
+      "mean_reward": 0.08854472289574593
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 0.0,
+      "mean_reward": 0.788829305218412
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 0.0,
+      "mean_reward": 0.17003882379751326
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 0.0,
+      "mean_reward": 0.38031798552754437
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 0.0,
+      "mean_reward": 0.8046353188090261
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.7176470588235295
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 0.0,
+      "mean_reward": -0.001437389770723107
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 0.0,
+      "mean_reward": 0.6434574503201955
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.6784313725490196
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.7764705882352941
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 0.0,
+      "mean_reward": 0.8280336134453783
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.6985612172570196
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.7176470588235295
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.7176470588235295
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.6300554565260448
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 0.0,
+      "mean_reward": 0.745771439889087
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.7960784313725492
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 0.0,
+      "mean_reward": 0.835294117647059
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.8358338284808874
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 0.0,
+      "mean_reward": 0.8521008403361345
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.8571783380018675
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.8450980392156864
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.6294117647058824
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 0.0,
+      "mean_reward": -0.001437389770723107
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 0.0,
+      "mean_reward": 0.7542772296415332
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 0.0,
+      "mean_reward": 0.8109692191270449
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 0.0,
+      "mean_reward": 0.7355761676230649
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 0.0,
+      "mean_reward": 0.8457729068317305
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 0.0,
+      "mean_reward": 0.4922751322751323
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 0.0,
+      "mean_reward": 0.8327141638669153
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 0.0,
+      "mean_reward": 0.12718597729815434
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 0.0,
+      "mean_reward": 0.2706430336737243
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 0.0,
+      "mean_reward": 0.1369393647002792
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 0.0,
+      "mean_reward": 0.08534609024332626
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 0.0,
+      "mean_reward": -0.004574468085106386
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 0.0,
+      "mean_reward": 0.7734745170863625
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 0.0,
+      "mean_reward": -0.0011538461538461566
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 0.0,
+      "mean_reward": -0.004574468085106386
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 0.0,
+      "mean_reward": 0.20534087973106138
+     }
+    }
+   }
+  },
+  "always_benign": {
+   "metrics": {
+    "mean_reward": {
+     "value": 0.6340336134453781,
+     "ci95": [
+      0.4798337322080866,
+      0.7039608256368932
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "macro_f1": {
+     "value": 0.42857142857142855,
+     "ci95": [
+      0.3919270833333333,
+      0.4437704153056463
+     ]
+    },
+    "malicious_caught": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "malicious_recall": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 0.8773291925465838,
+      "mean_reward": 0.8196017537449763
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 0.017857142857142856,
+      "mean_reward": -0.432983193277311
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 0.7751479289940828,
+      "mean_reward": 0.6693351896971806
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 0.5375,
+      "mean_reward": 0.335735294117647
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 0.0,
+      "mean_reward": -0.4622291021671827
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 0.0,
+      "mean_reward": -0.47058823529411764
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 0.0,
+      "mean_reward": -0.4423529411764706
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.43764705882352944
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 0.0,
+      "mean_reward": -0.4649411764705883
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 0.0,
+      "mean_reward": -0.46176470588235297
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 0.0,
+      "mean_reward": -0.46831119544592037
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 0.0,
+      "mean_reward": -0.4553846153846154
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 0.4,
+      "mean_reward": 0.12705882352941175
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 0.016129032258064516,
+      "mean_reward": -0.4309297912713473
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 0.8247422680412371,
+      "mean_reward": 0.7424759594559474
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 0.663768115942029,
+      "mean_reward": 0.5092242114236999
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 0.8048780487804879,
+      "mean_reward": 0.7130559540889526
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 0.891566265060241,
+      "mean_reward": 0.8405386250885897
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 0.0,
+      "mean_reward": -0.46386554621848747
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 0.7334273624823695,
+      "mean_reward": 0.609773500373351
+     }
+    }
+   }
+  },
+  "always_suspicious": {
+   "metrics": {
+    "mean_reward": {
+     "value": 0.1226155462184874,
+     "ci95": [
+      0.10005237711522966,
+      0.1704724727419572
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": -1.3974454649827783,
+     "ci95": [
+      -2.0402980631846326,
+      -0.5984117445054944
+     ]
+    },
+    "macro_f1": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "malicious_caught": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "malicious_recall": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 0.0,
+      "mean_reward": 0.06355727073438072
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 0.0,
+      "mean_reward": 0.4622006302521009
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 0.0,
+      "mean_reward": 0.11233379742429518
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 0.0,
+      "mean_reward": 0.20949632352941178
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 0.0,
+      "mean_reward": 0.4737848297213623
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 0.0,
+      "mean_reward": 0.0049999999999999975
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 0.0,
+      "mean_reward": 0.45341176470588246
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": 0.4485882352941177
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": 0.48235294117647065
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 0.0,
+      "mean_reward": 0.0049999999999999975
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 0.0,
+      "mean_reward": 0.476564705882353
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 0.0,
+      "mean_reward": 0.47330882352941184
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 0.0,
+      "mean_reward": 0.4800189753320684
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 0.0,
+      "mean_reward": 0.4667692307692308
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 0.0,
+      "mean_reward": 0.281764705882353
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 0.0,
+      "mean_reward": 0.45831593927893743
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 0.0,
+      "mean_reward": 0.08844667764012823
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 0.0,
+      "mean_reward": 0.16172634271099748
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 0.0,
+      "mean_reward": 0.09814203730272598
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 0.0,
+      "mean_reward": 0.056761162296243804
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 0.0,
+      "mean_reward": 0.0049999999999999975
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 0.0,
+      "mean_reward": 0.47546218487394964
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 0.0,
+      "mean_reward": 0.0049999999999999975
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 0.0,
+      "mean_reward": 0.0049999999999999975
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 0.0,
+      "mean_reward": 0.1304123454741558
+     }
+    }
+   }
+  },
+  "always_malicious": {
+   "metrics": {
+    "mean_reward": {
+     "value": 0.013707983193277323,
+     "ci95": [
+      -0.02244312899026838,
+      0.09107620320855615
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": -1.6950344431687712,
+     "ci95": [
+      -2.4544173678361645,
+      -0.7510516826923077
+     ]
+    },
+    "macro_f1": {
+     "value": 0.2,
+     "ci95": [
+      0.16779533483822423,
+      0.2621951219512195
+     ]
+    },
+    "malicious_caught": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "malicious_recall": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 1.0,
+     "ci95": [
+      1.0,
+      1.0
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 0.12267080745341614,
+      "mean_reward": -0.08137331019364266
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 0.9821428571428571,
+      "mean_reward": 0.5604254201680673
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 0.22485207100591717,
+      "mean_reward": -0.003384963452836743
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 0.4625,
+      "mean_reward": 0.15814338235294118
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 1.0,
+      "mean_reward": 0.5777863777089783
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 0.0,
+      "mean_reward": -0.175
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 1.0,
+      "mean_reward": 0.5529411764705883
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 0.5470588235294118
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 0.0,
+      "mean_reward": -0.175
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 1.0,
+      "mean_reward": 0.5811764705882354
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 1.0,
+      "mean_reward": 0.5772058823529412
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 1.0,
+      "mean_reward": 0.5853889943074004
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 1.0,
+      "mean_reward": 0.5692307692307692
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 0.6,
+      "mean_reward": 0.27117647058823535
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 0.9838709677419355,
+      "mean_reward": 0.5560009487666034
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 0.17525773195876287,
+      "mean_reward": -0.041497011175604254
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 0.336231884057971,
+      "mean_reward": 0.07702046035805628
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 0.1951219512195122,
+      "mean_reward": -0.026076040172166415
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 0.10843373493975904,
+      "mean_reward": -0.09223954642097801
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 0.0,
+      "mean_reward": -0.175
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 1.0,
+      "mean_reward": 0.5798319327731093
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 0.0,
+      "mean_reward": -0.175
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 0.0,
+      "mean_reward": -0.175
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 0.26657263751763044,
+      "mean_reward": 0.02621753920185847
+     }
+    }
+   }
+  },
+  "hook_or_new_host": {
+   "metrics": {
+    "mean_reward": {
+     "value": 0.729779411764706,
+     "ci95": [
+      0.663452012383901,
+      0.7665106951871657
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": 0.26162456946039064,
+     "ci95": [
+      0.10025628068149035,
+      0.4282065304380302
+     ]
+    },
+    "macro_f1": {
+     "value": 0.7920118811399077,
+     "ci95": [
+      0.7013149788626176,
+      0.8621469549867609
+     ]
+    },
+    "malicious_caught": {
+     "value": 0.6402116402116402,
+     "ci95": [
+      0.4224137931034483,
+      0.8229166666666666
+     ]
+    },
+    "malicious_recall": {
+     "value": 0.6402116402116402,
+     "ci95": [
+      0.4224137931034483,
+      0.8229166666666666
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 0.07936507936507936,
+     "ci95": [
+      0.046511627906976744,
+      0.1094017094017094
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 0.827639751552795,
+      "mean_reward": 0.7592322798684691
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 0.9821428571428571,
+      "mean_reward": 0.5604254201680673
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 0.8964497041420119,
+      "mean_reward": 0.7974286460146188
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 0.4625,
+      "mean_reward": 0.15814338235294118
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 0.7631578947368421,
+      "mean_reward": 0.3270123839009288
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 0.9206349206349206,
+      "mean_reward": 0.9067460317460317
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 0.1111111111111111,
+      "mean_reward": -0.35294117647058826
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 1.0,
+      "mean_reward": 0.5529411764705883
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 0.1,
+      "mean_reward": -0.36470588235294127
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 0.8666666666666667,
+      "mean_reward": 0.4470588235294118
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 0.9333333333333333,
+      "mean_reward": 0.47647058823529415
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 0.9206349206349206,
+      "mean_reward": 0.9067460317460317
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 0.536,
+      "mean_reward": 0.08988235294117647
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 0.84375,
+      "mean_reward": 0.4117647058823529
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 0.5,
+      "mean_reward": 0.05597722960151801
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 0.9076923076923077,
+      "mean_reward": 0.4714932126696833
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 0.9333333333333333,
+      "mean_reward": 0.6705882352941176
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 0.9838709677419355,
+      "mean_reward": 0.5578747628083491
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 0.8365243004418262,
+      "mean_reward": 0.7467837650524127
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 0.8376811594202899,
+      "mean_reward": 0.6766624040920716
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 0.875,
+      "mean_reward": 0.7826981707317073
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 0.8072289156626506,
+      "mean_reward": 0.741442239546421
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 0.9574468085106383,
+      "mean_reward": 0.95
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 0.6402116402116402,
+      "mean_reward": 0.19887955182072828
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 0.9173076923076923,
+      "mean_reward": 0.9028365384615386
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 0.9574468085106383,
+      "mean_reward": 0.95
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 0.843441466854725,
+      "mean_reward": 0.7151808678337344
+     }
+    }
+   }
+  },
+  "obfuscated_or_hook": {
+   "metrics": {
+    "mean_reward": {
+     "value": 0.7922560690943045,
+     "ci95": [
+      0.7113301141352063,
+      0.8453325669890598
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": 0.43234149764000535,
+     "ci95": [
+      0.25872622708119825,
+      0.5775252297711301
+     ]
+    },
+    "macro_f1": {
+     "value": 0.852245315399011,
+     "ci95": [
+      0.7368335368335368,
+      0.9309951365506921
+     ]
+    },
+    "malicious_caught": {
+     "value": 0.6296296296296297,
+     "ci95": [
+      0.39814814814814814,
+      0.8229166666666666
+     ]
+    },
+    "malicious_recall": {
+     "value": 0.6296296296296297,
+     "ci95": [
+      0.39814814814814814,
+      0.8229166666666666
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 0.005291005291005291,
+     "ci95": [
+      0.0,
+      0.013157894736842105
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 0.6296296296296297,
+     "ci95": [
+      0.0,
+      0.8224852071005917
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 0.889751552795031,
+      "mean_reward": 0.8325744428206064
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 0.9821428571428571,
+      "mean_reward": 0.5604254201680673
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 0.8964497041420119,
+      "mean_reward": 0.7972567873303168
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 0.9625,
+      "mean_reward": 0.75
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 0.7631578947368421,
+      "mean_reward": 0.3270123839009288
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 0.9947089947089947,
+      "mean_reward": 0.9937830687830688
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 0.05555555555555555,
+      "mean_reward": -0.41176470588235303
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 1.0,
+      "mean_reward": 0.5529411764705883
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 0.03333333333333333,
+      "mean_reward": -0.4352941176470589
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 0.8666666666666667,
+      "mean_reward": 0.4470588235294118
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 0.9333333333333333,
+      "mean_reward": 0.47647058823529415
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 0.9947089947089947,
+      "mean_reward": 0.9937830687830688
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 0.52,
+      "mean_reward": 0.07294117647058822
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 0.84375,
+      "mean_reward": 0.4117647058823529
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 0.4838709677419355,
+      "mean_reward": 0.03889943074003793
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 0.9076923076923077,
+      "mean_reward": 0.4714932126696833
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 0.9333333333333333,
+      "mean_reward": 0.6705882352941176
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 0.9838709677419355,
+      "mean_reward": 0.5560009487666034
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 0.8954344624447718,
+      "mean_reward": 0.8165165035086199
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 0.8956521739130435,
+      "mean_reward": 0.7457885763000853
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 0.9146341463414634,
+      "mean_reward": 0.8292682926829268
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 0.891566265060241,
+      "mean_reward": 0.8391389085754783
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 0.9787234042553191,
+      "mean_reward": 0.9750000000000001
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 0.6296296296296297,
+      "mean_reward": 0.1876750700280112
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 0.9961538461538462,
+      "mean_reward": 0.9954807692307692
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 0.9787234042553191,
+      "mean_reward": 0.9750000000000001
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 0.8984485190409027,
+      "mean_reward": 0.7801418733925164
+     }
+    }
+   }
+  },
+  "logistic_metadata": {
+   "metrics": {
+    "mean_reward": {
+     "value": 0.7406590413943355,
+     "ci95": [
+      0.6736811806573163,
+      0.779961971033255
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": 0.2913530637411234,
+     "ci95": [
+      0.13018247596915605,
+      0.44756563985941705
+     ]
+    },
+    "macro_f1": {
+     "value": 0.8021685033771774,
+     "ci95": [
+      0.7102715831835121,
+      0.8722222222222222
+     ]
+    },
+    "malicious_caught": {
+     "value": 0.6402116402116402,
+     "ci95": [
+      0.4224137931034483,
+      0.8229166666666666
+     ]
+    },
+    "malicious_recall": {
+     "value": 0.6402116402116402,
+     "ci95": [
+      0.4224137931034483,
+      0.8229166666666666
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 0.06701940035273368,
+     "ci95": [
+      0.0387409200968523,
+      0.09151414309484193
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 0.6243386243386243,
+     "ci95": [
+      0.3829787234042553,
+      0.8224852071005917
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 0.8369565217391305,
+      "mean_reward": 0.7701794848374133
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 0.9910714285714286,
+      "mean_reward": 0.5709164915966387
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 0.8964497041420119,
+      "mean_reward": 0.7974286460146188
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 0.55,
+      "mean_reward": 0.2609558823529412
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 0.7631578947368421,
+      "mean_reward": 0.3270123839009288
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 0.9329805996472663,
+      "mean_reward": 0.9212522045855379
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 0.1111111111111111,
+      "mean_reward": -0.35294117647058826
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 1.0,
+      "mean_reward": 0.5529411764705883
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 0.1,
+      "mean_reward": -0.36470588235294127
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 0.8666666666666667,
+      "mean_reward": 0.4470588235294118
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 0.9333333333333333,
+      "mean_reward": 0.47647058823529415
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 0.9329805996472663,
+      "mean_reward": 0.9212522045855379
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 0.536,
+      "mean_reward": 0.08988235294117647
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 0.84375,
+      "mean_reward": 0.4117647058823529
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 0.5,
+      "mean_reward": 0.05597722960151801
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 0.9076923076923077,
+      "mean_reward": 0.4714932126696833
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 0.9333333333333333,
+      "mean_reward": 0.6705882352941176
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 0.967741935483871,
+      "mean_reward": 0.5389231499051234
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 0.8483063328424153,
+      "mean_reward": 0.760627653123105
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 0.8376811594202899,
+      "mean_reward": 0.6766624040920716
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 0.875,
+      "mean_reward": 0.7826981707317073
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 0.891566265060241,
+      "mean_reward": 0.8405386250885897
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 0.6402116402116402,
+      "mean_reward": 0.19887955182072828
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 0.926923076923077,
+      "mean_reward": 0.9141346153846154
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 0.8504936530324401,
+      "mean_reward": 0.7234671865925495
+     }
+    }
+   }
+  },
+  "logistic_tokens": {
+   "metrics": {
+    "mean_reward": {
+     "value": 0.7133053221288516,
+     "ci95": [
+      0.580408098198629,
+      0.7780443756449948
+     ]
+    },
+    "skill_over_allow_all": {
+     "value": 0.21660926138538092,
+     "ci95": [
+      0.08445080358034127,
+      0.37892070130287897
+     ]
+    },
+    "macro_f1": {
+     "value": 0.6864791751735402,
+     "ci95": [
+      0.5474007619515792,
+      0.812328440147989
+     ]
+    },
+    "malicious_caught": {
+     "value": 0.31216931216931215,
+     "ci95": [
+      0.12745098039215685,
+      0.5398773006134969
+     ]
+    },
+    "malicious_recall": {
+     "value": 0.31216931216931215,
+     "ci95": [
+      0.12745098039215685,
+      0.5398773006134969
+     ]
+    },
+    "false_quarantine_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "false_escalation_rate": {
+     "value": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "recall_at_1pct_false_quarantine": {
+     "value": 0.5396825396825397,
+     "ci95": [
+      0.2835820895522388,
+      0.7336448598130841
+     ]
+    }
+   },
+   "slices": {
+    "adds_install_hook": {
+     "False": {
+      "items": 644,
+      "accuracy": 0.8881987577639752,
+      "mean_reward": 0.8311107051516259
+     },
+     "True": {
+      "items": 112,
+      "accuracy": 0.48214285714285715,
+      "mean_reward": 0.03592436974789914
+     }
+    },
+    "adds_new_host": {
+     "False": {
+      "items": 676,
+      "accuracy": 0.8195266272189349,
+      "mean_reward": 0.7163243995823182
+     },
+     "True": {
+      "items": 80,
+      "accuracy": 0.9,
+      "mean_reward": 0.6877941176470588
+     }
+    },
+    "behaviour": {
+     "credential_theft": {
+      "items": 152,
+      "accuracy": 0.3815789473684211,
+      "mean_reward": -0.07492260061919508
+     },
+     "install_hook": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "none": {
+      "items": 567,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "remote_loader": {
+      "items": 36,
+      "accuracy": 0.027777777777777776,
+      "mean_reward": -0.44117647058823534
+     }
+    },
+    "campaign": {
+     "axios-plain-crypto-js": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "bitwarden-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "canistersprawl": {
+      "items": 10,
+      "accuracy": 0.4,
+      "mean_reward": -0.08235294117647061
+     },
+     "canisterworm": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "cline-cli": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "glassworm-react-native": {
+      "items": 1,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mastra-easy-day-js": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "memtensor-sckit": {
+      "items": 3,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-phantom-gyp": {
+      "items": 30,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "miasma-redhat": {
+      "items": 16,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "mini-shai-hulud-antv": {
+      "items": 30,
+      "accuracy": 0.8,
+      "mean_reward": 0.37647058823529417
+     },
+     "mini-shai-hulud-sap": {
+      "items": 4,
+      "accuracy": 1.0,
+      "mean_reward": 0.5882352941176471
+     },
+     "mini-shai-hulud-tanstack": {
+      "items": 30,
+      "accuracy": 0.8666666666666667,
+      "mean_reward": 0.4164705882352941
+     },
+     "node-ipc-2026": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     },
+     "velora-dex": {
+      "items": 1,
+      "accuracy": 0.0,
+      "mean_reward": -0.4705882352941177
+     }
+    },
+    "label_quality": {
+     "clean_release": {
+      "items": 567,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "next_clean": {
+      "items": 125,
+      "accuracy": 0.232,
+      "mean_reward": -0.2294588235294118
+     },
+     "predecessor_only": {
+      "items": 64,
+      "accuracy": 0.46875,
+      "mean_reward": 0.014705882352941157
+     }
+    },
+    "lineage_seen": {
+     "no": {
+      "items": 124,
+      "accuracy": 0.04032258064516129,
+      "mean_reward": -0.43074003795066423
+     },
+     "yes": {
+      "items": 65,
+      "accuracy": 0.8307692307692308,
+      "mean_reward": 0.3949321266968326
+     }
+    },
+    "opacity": {
+     "minified": {
+      "items": 15,
+      "accuracy": 0.5333333333333333,
+      "mean_reward": 0.24705882352941175
+     },
+     "obfuscated": {
+      "items": 62,
+      "accuracy": 0.8870967741935484,
+      "mean_reward": 0.46053130929791275
+     },
+     "plain": {
+      "items": 679,
+      "accuracy": 0.8291605301914581,
+      "mean_reward": 0.7466863033873343
+     }
+    },
+    "size_bucket": {
+     "large": {
+      "items": 345,
+      "accuracy": 0.8347826086956521,
+      "mean_reward": 0.6829326513213981
+     },
+     "medium": {
+      "items": 328,
+      "accuracy": 0.8048780487804879,
+      "mean_reward": 0.7130559540889526
+     },
+     "small": {
+      "items": 83,
+      "accuracy": 0.891566265060241,
+      "mean_reward": 0.8405386250885897
+     }
+    },
+    "source": {
+     "browser_release": {
+      "items": 47,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "hijack": {
+      "items": 189,
+      "accuracy": 0.31216931216931215,
+      "mean_reward": -0.14677871148459387
+     },
+     "release": {
+      "items": 520,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     }
+    },
+    "surface": {
+     "browser": {
+      "items": 47,
+      "accuracy": 1.0,
+      "mean_reward": 1.0
+     },
+     "node": {
+      "items": 709,
+      "accuracy": 0.8166431593794076,
+      "mean_reward": 0.6943001742304821
+     }
+    }
+   }
+  }
+ }
+}

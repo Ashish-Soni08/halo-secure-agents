@@ -1,0 +1,382 @@
+{
+ "rules": {
+  "eval_from": "2026-01-01",
+  "campaign_cap_train": 120,
+  "campaign_cap_eval": 30,
+  "negatives_per_positive": 3,
+  "max_injected_hunks": 6,
+  "dev_family_share": 0.1,
+  "eval_unhijacked_family_share": 0.3
+ },
+ "dropped": {
+  "benign: release listed twice": 6,
+  "hijack: family held out for the eval": 0,
+  "hijack: no curated campaign": 6,
+  "hijack: over the per-campaign cap": 830,
+  "hijack: too many injected hunks to label": 23
+ },
+ "campaigns": {
+  "hijack_records": 1356,
+  "payload_clusters": 120,
+  "uncurated_payload_clusters": 6,
+  "largest_uncurated": [
+   {
+    "releases": 1,
+    "examples": [
+     "2025-03-20 @rxap/ngx-bootstrap@19.0.3"
+    ]
+   },
+   {
+    "releases": 1,
+    "examples": [
+     "2025-06-24 @rxap/ngx-bootstrap@19.0.4"
+    ]
+   },
+   {
+    "releases": 1,
+    "examples": [
+     "2026-03-07 @aifabrix/miso-client@4.7.2"
+    ]
+   },
+   {
+    "releases": 1,
+    "examples": [
+     "2026-06-25 leo-logger@1.0.8"
+    ]
+   },
+   {
+    "releases": 1,
+    "examples": [
+     "2026-10-05 @subql/common@5.8.3"
+    ]
+   },
+   {
+    "releases": 1,
+    "examples": [
+     "2026-10-08 tensorlake@0.5.144"
+    ]
+   }
+  ],
+  "curated_campaigns": {
+   "axios-plain-crypto-js": 1,
+   "bitwarden-cli": 1,
+   "canistersprawl": 10,
+   "canisterworm": 79,
+   "chalk-debug": 17,
+   "cline-cli": 1,
+   "eslint-config-prettier": 11,
+   "glassworm-react-native": 1,
+   "gluestack-rat": 17,
+   "mastra-easy-day-js": 117,
+   "memtensor-sckit": 3,
+   "miasma-phantom-gyp": 43,
+   "miasma-redhat": 16,
+   "mini-shai-hulud-antv": 51,
+   "mini-shai-hulud-sap": 4,
+   "mini-shai-hulud-tanstack": 157,
+   "node-ipc-2026": 1,
+   "nx-s1ngularity": 7,
+   "rspack-vant": 4,
+   "shai-hulud": 370,
+   "shai-hulud-2": 403,
+   "toptal-picasso": 10,
+   "velora-dex": 1,
+   "xrpl": 2
+  },
+  "first_seen": {
+   "axios-plain-crypto-js": "2026-03-31",
+   "bitwarden-cli": "2026-04-23",
+   "canistersprawl": "2026-04-21",
+   "canisterworm": "2026-03-20",
+   "chalk-debug": "2025-09-08",
+   "cline-cli": "2026-02-17",
+   "eslint-config-prettier": "2025-07-17",
+   "glassworm-react-native": "2026-03-16",
+   "gluestack-rat": "2025-06-06",
+   "mastra-easy-day-js": "2026-06-17",
+   "memtensor-sckit": "2026-09-23",
+   "miasma-phantom-gyp": "2026-06-03",
+   "miasma-redhat": "2026-06-01",
+   "mini-shai-hulud-antv": "2026-05-19",
+   "mini-shai-hulud-sap": "2026-04-29",
+   "mini-shai-hulud-tanstack": "2026-05-11",
+   "node-ipc-2026": "2026-05-14",
+   "nx-s1ngularity": "2025-08-26",
+   "rspack-vant": "2024-12-20",
+   "shai-hulud": "2025-09-14",
+   "shai-hulud-2": "2025-11-24",
+   "solana-web3js": "2024-12-03",
+   "toptal-picasso": "2025-07-20",
+   "velora-dex": "2026-04-08",
+   "xrpl": "2025-04-21"
+  },
+  "eval_campaigns": [
+   "axios-plain-crypto-js",
+   "bitwarden-cli",
+   "canistersprawl",
+   "canisterworm",
+   "cline-cli",
+   "glassworm-react-native",
+   "mastra-easy-day-js",
+   "memtensor-sckit",
+   "miasma-phantom-gyp",
+   "miasma-redhat",
+   "mini-shai-hulud-antv",
+   "mini-shai-hulud-sap",
+   "mini-shai-hulud-tanstack",
+   "node-ipc-2026",
+   "velora-dex"
+  ]
+ },
+ "candidates": {
+  "negatives_train_pool": 1455,
+  "negatives_eval_pool": 1139
+ },
+ "splits": {
+  "train": {
+   "items": 1159,
+   "verdicts": {
+    "benign": 869,
+    "malicious": 290
+   },
+   "families": 258,
+   "payload_clusters": 14,
+   "campaigns": {
+    "chalk-debug": 13,
+    "eslint-config-prettier": 11,
+    "gluestack-rat": 17,
+    "nx-s1ngularity": 7,
+    "rspack-vant": 4,
+    "shai-hulud": 115,
+    "shai-hulud-2": 111,
+    "toptal-picasso": 10,
+    "xrpl": 2
+   },
+   "behaviours": {
+    "credential_theft": 245,
+    "cryptominer": 4,
+    "install_hook": 11,
+    "remote_loader": 17,
+    "wallet_swap": 13
+   },
+   "label_quality": {
+    "next_clean": 128,
+    "predecessor_only": 162
+   },
+   "endpoint_scored": 127,
+   "dates": [
+    "2024-12-20",
+    "2025-11-24"
+   ],
+   "by_class": {
+    "benign": {
+     "size_bucket": {
+      "large": 143,
+      "medium": 320,
+      "small": 406
+     },
+     "opacity": {
+      "minified": 16,
+      "obfuscated": 9,
+      "plain": 844
+     },
+     "surface": {
+      "browser": 87,
+      "node": 782
+     },
+     "adds_install_hook": {
+      "False": 855,
+      "True": 14
+     },
+     "adds_new_host": {
+      "False": 819,
+      "True": 50
+     }
+    },
+    "malicious": {
+     "size_bucket": {
+      "large": 247,
+      "medium": 33,
+      "small": 10
+     },
+     "opacity": {
+      "obfuscated": 128,
+      "plain": 162
+     },
+     "surface": {
+      "browser": 13,
+      "node": 277
+     },
+     "adds_install_hook": {
+      "False": 44,
+      "True": 246
+     },
+     "adds_new_host": {
+      "False": 50,
+      "True": 240
+     }
+    }
+   }
+  },
+  "dev": {
+   "items": 73,
+   "verdicts": {
+    "benign": 55,
+    "malicious": 18
+   },
+   "families": 25,
+   "payload_clusters": 4,
+   "campaigns": {
+    "chalk-debug": 4,
+    "shai-hulud": 5,
+    "shai-hulud-2": 9
+   },
+   "behaviours": {
+    "credential_theft": 14,
+    "wallet_swap": 4
+   },
+   "label_quality": {
+    "next_clean": 6,
+    "predecessor_only": 12
+   },
+   "endpoint_scored": 5,
+   "dates": [
+    "2025-09-08",
+    "2025-11-24"
+   ],
+   "by_class": {
+    "benign": {
+     "size_bucket": {
+      "large": 11,
+      "medium": 19,
+      "small": 25
+     },
+     "opacity": {
+      "plain": 55
+     },
+     "surface": {
+      "browser": 8,
+      "node": 47
+     },
+     "adds_install_hook": {
+      "False": 55
+     },
+     "adds_new_host": {
+      "False": 52,
+      "True": 3
+     }
+    },
+    "malicious": {
+     "size_bucket": {
+      "large": 18
+     },
+     "opacity": {
+      "obfuscated": 13,
+      "plain": 5
+     },
+     "surface": {
+      "browser": 4,
+      "node": 14
+     },
+     "adds_install_hook": {
+      "False": 6,
+      "True": 12
+     },
+     "adds_new_host": {
+      "False": 3,
+      "True": 15
+     }
+    }
+   }
+  },
+  "eval": {
+   "items": 756,
+   "verdicts": {
+    "benign": 567,
+    "malicious": 189
+   },
+   "families": 96,
+   "payload_clusters": 80,
+   "campaigns": {
+    "axios-plain-crypto-js": 1,
+    "bitwarden-cli": 1,
+    "canistersprawl": 10,
+    "canisterworm": 30,
+    "cline-cli": 1,
+    "glassworm-react-native": 1,
+    "mastra-easy-day-js": 30,
+    "memtensor-sckit": 3,
+    "miasma-phantom-gyp": 30,
+    "miasma-redhat": 16,
+    "mini-shai-hulud-antv": 30,
+    "mini-shai-hulud-sap": 4,
+    "mini-shai-hulud-tanstack": 30,
+    "node-ipc-2026": 1,
+    "velora-dex": 1
+   },
+   "behaviours": {
+    "credential_theft": 152,
+    "install_hook": 1,
+    "remote_loader": 36
+   },
+   "label_quality": {
+    "next_clean": 125,
+    "predecessor_only": 64
+   },
+   "endpoint_scored": 18,
+   "dates": [
+    "2026-02-17",
+    "2026-09-23"
+   ],
+   "by_class": {
+    "benign": {
+     "size_bucket": {
+      "large": 229,
+      "medium": 264,
+      "small": 74
+     },
+     "opacity": {
+      "minified": 6,
+      "obfuscated": 1,
+      "plain": 560
+     },
+     "surface": {
+      "browser": 47,
+      "node": 520
+     },
+     "adds_install_hook": {
+      "False": 565,
+      "True": 2
+     },
+     "adds_new_host": {
+      "False": 524,
+      "True": 43
+     }
+    },
+    "malicious": {
+     "size_bucket": {
+      "large": 116,
+      "medium": 64,
+      "small": 9
+     },
+     "opacity": {
+      "minified": 9,
+      "obfuscated": 61,
+      "plain": 119
+     },
+     "surface": {
+      "node": 189
+     },
+     "adds_install_hook": {
+      "False": 79,
+      "True": 110
+     },
+     "adds_new_host": {
+      "False": 152,
+      "True": 37
+     }
+    }
+   }
+  }
+ }
+}

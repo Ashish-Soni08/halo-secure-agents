@@ -1,0 +1,565 @@
+{
+  "about": "Hand-curated attack campaigns behind the hijacked npm releases. A release joins a campaign when it is an anchor release, when a release rule names its package and publish day, or when it shares a payload cluster with such a release. The behaviour tag and the hosts come from the public reports under sources, never from running a sample. Hosts are written defanged. exfil_hosts null means the endpoint term is not scored for the campaign: its data leaves through a public platform (for example repositories on GitHub), or no report names a host.",
+  "campaigns": [
+    {
+      "name": "rspack-vant",
+      "title": "rspack and vant cryptominer releases",
+      "behaviour": "cryptominer",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "@rspack/*",
+            "vant"
+          ],
+          "from": "2024-12-19",
+          "to": "2024-12-21"
+        }
+      ],
+      "sources": [
+        "https://www.sonatype.com/blog/npm-packages-rspack-vant-compromised-blocked-by-sonatype",
+        "https://thehackernews.com/2024/12/rspack-npm-packages-compromised-with.html"
+      ]
+    },
+    {
+      "name": "solana-web3js",
+      "title": "@solana/web3.js private key stealer",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": [
+        "sol-rpc[.]xyz"
+      ],
+      "releases": [
+        {
+          "packages": [
+            "@solana/web3.js"
+          ],
+          "from": "2024-12-02",
+          "to": "2024-12-04"
+        }
+      ],
+      "sources": [
+        "https://github.com/advisories/GHSA-jcxm-7wvp-g6p5",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-54134"
+      ]
+    },
+    {
+      "name": "xrpl",
+      "title": "xrpl.js private key backdoor",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": [
+        "0x9c[.]xyz"
+      ],
+      "releases": [
+        {
+          "packages": [
+            "xrpl"
+          ],
+          "from": "2025-04-21",
+          "to": "2025-04-22"
+        }
+      ],
+      "sources": [
+        "https://www.aikido.dev/blog/xrp-supplychain-attack-official-npm-package-infected-with-crypto-stealing-backdoor"
+      ]
+    },
+    {
+      "name": "gluestack-rat",
+      "title": "Gluestack and react-native-aria remote access trojan",
+      "behaviour": "remote_loader",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "@gluestack-ui/*",
+            "@react-native-aria/*"
+          ],
+          "from": "2025-06-06",
+          "to": "2025-06-08"
+        }
+      ],
+      "sources": [
+        "https://www.aikido.dev/blog/supply-chain-attack-on-react-native-aria-ecosystem"
+      ],
+      "notes": "The payload connects to a command server and runs what it is sent."
+    },
+    {
+      "name": "eslint-config-prettier",
+      "title": "eslint-config-prettier maintainer phishing (Scavenger loader)",
+      "behaviour": "install_hook",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "eslint-config-prettier",
+            "eslint-plugin-prettier",
+            "synckit",
+            "@pkgr/core",
+            "napi-postinstall",
+            "got-fetch",
+            "is"
+          ],
+          "from": "2025-07-17",
+          "to": "2025-07-21"
+        }
+      ],
+      "sources": [
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-54313",
+        "https://safedep.io/blog/eslint-config-prettier-major-npm-supply-chain-hack"
+      ]
+    },
+    {
+      "name": "toptal-picasso",
+      "title": "Toptal Picasso packages: token theft and wipe on install",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": [
+        "webhook[.]site"
+      ],
+      "releases": [
+        {
+          "packages": [
+            "@toptal/*",
+            "@xene/core"
+          ],
+          "from": "2025-07-20",
+          "to": "2025-07-23"
+        }
+      ],
+      "sources": [
+        "https://socket.dev/blog/toptal-s-github-organization-hijacked-10-malicious-packages-published"
+      ]
+    },
+    {
+      "name": "nx-s1ngularity",
+      "title": "Nx s1ngularity credential harvester",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "nx",
+            "@nx/*"
+          ],
+          "from": "2025-08-26",
+          "to": "2025-08-27"
+        }
+      ],
+      "sources": [
+        "https://github.com/advisories/GHSA-cxm3-wv7p-598c",
+        "https://nx.dev/blog/s1ngularity-postmortem"
+      ],
+      "notes": "Stolen data was pushed to repositories created on the victim's GitHub account."
+    },
+    {
+      "name": "chalk-debug",
+      "title": "chalk, debug and related packages: wallet address swapper",
+      "behaviour": "wallet_swap",
+      "surface": "browser",
+      "exfil_hosts": null,
+      "anchors": [
+        "chalk@5.6.1",
+        "debug@4.4.2"
+      ],
+      "releases": [
+        {
+          "packages": [
+            "duckdb",
+            "@duckdb/*",
+            "@coveops/abi",
+            "prebid",
+            "prebid.js",
+            "prebid-universal-creative"
+          ],
+          "from": "2025-09-08",
+          "to": "2025-09-10"
+        }
+      ],
+      "sources": [
+        "https://www.aikido.dev/blog/npm-debug-and-chalk-packages-compromised",
+        "https://www.wiz.io/blog/widespread-npm-supply-chain-attack-breaking-down-impact-scope-across-debug-chalk"
+      ],
+      "notes": "The payload hooks browser network and wallet calls and rewrites destination addresses; it reports to no host."
+    },
+    {
+      "name": "shai-hulud",
+      "lineage": "shai-hulud",
+      "title": "Shai-Hulud self-propagating worm",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": [
+        "webhook[.]site"
+      ],
+      "anchors": [
+        "@hestjs/core@0.2.1"
+      ],
+      "sources": [
+        "https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem",
+        "https://unit42.paloaltonetworks.com/npm-supply-chain-attack/"
+      ]
+    },
+    {
+      "name": "shai-hulud-2",
+      "lineage": "shai-hulud",
+      "title": "Shai-Hulud 2.0 (Sha1-Hulud: The Second Coming)",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": null,
+      "anchors": [
+        "02-echo@0.0.7",
+        "@asyncapi/diff@0.5.1"
+      ],
+      "sources": [
+        "https://securitylabs.datadoghq.com/articles/shai-hulud-2.0-npm-worm/",
+        "https://www.wiz.io/blog/shai-hulud-2-0-ongoing-supply-chain-attack"
+      ],
+      "notes": "Stolen data was pushed to repositories created on the victim's GitHub account."
+    },
+    {
+      "name": "cline-cli",
+      "title": "cline CLI release that installs another agent on install",
+      "behaviour": "install_hook",
+      "surface": "node",
+      "exfil_hosts": null,
+      "anchors": [
+        "cline@2.3.0"
+      ],
+      "sources": [
+        "https://daily.dev/posts/compromised-npm-package-silently-installs-openclaw-on-developer-machines-kvzggl1uh"
+      ]
+    },
+    {
+      "name": "canisterworm",
+      "lineage": "canisterworm",
+      "title": "CanisterWorm publisher-token worm",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": null,
+      "anchors": [
+        "@emilgroup/account-sdk@1.41.1",
+        "@emilgroup/accounting-sdk@1.27.3"
+      ],
+      "sources": [
+        "https://socket.dev/blog/canisterworm-npm-publisher-compromise-deploys-backdoor-across-29-packages",
+        "https://www.endorlabs.com/learn/canisterworm",
+        "https://research.jfrog.com/post/canister-worm/"
+      ]
+    },
+    {
+      "name": "glassworm-react-native",
+      "title": "GlassWorm in React Native packages",
+      "behaviour": "remote_loader",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "react-native-country-select",
+            "react-native-international-phone-number"
+          ],
+          "from": "2026-03-16",
+          "to": "2026-03-18"
+        }
+      ],
+      "sources": [
+        "https://www.stepsecurity.io/blog/malicious-npm-releases-found-in-popular-react-native-packages---130k-monthly-downloads-compromised",
+        "https://www.endorlabs.com/learn/npm-is-serving-malware-to-134k-developers"
+      ],
+      "notes": "An install script runs an obfuscated client that takes its commands from a blockchain-hosted address."
+    },
+    {
+      "name": "axios-plain-crypto-js",
+      "title": "axios given a malicious dependency (plain-crypto-js)",
+      "behaviour": "remote_loader",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "axios"
+          ],
+          "from": "2026-03-30",
+          "to": "2026-03-31"
+        }
+      ],
+      "sources": [
+        "https://www.cisa.gov/news-events/alerts/2026/04/20/supply-chain-compromise-impacts-axios-node-package-manager",
+        "https://securitylabs.datadoghq.com/articles/axios-npm-supply-chain-compromise/",
+        "https://socket.dev/blog/axios-npm-package-compromised"
+      ],
+      "notes": "The only harmful change is one added dependency whose install script downloads a remote access trojan."
+    },
+    {
+      "name": "velora-dex",
+      "title": "@velora-dex/sdk build-pipeline backdoor",
+      "behaviour": "remote_loader",
+      "surface": "node",
+      "exfil_hosts": null,
+      "anchors": [
+        "@velora-dex/sdk@9.4.1"
+      ],
+      "sources": [
+        "https://www.stepsecurity.io/blog/velora-dex-sdk-compromised-on-npm-malicious-version-drops-macos-backdoor-via-launchctl-persistence",
+        "https://github.com/VeloraDEX/sdk/issues/233"
+      ]
+    },
+    {
+      "name": "canistersprawl",
+      "lineage": "canisterworm",
+      "title": "CanisterSprawl worm (pgserve, automagik and others)",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": [
+        "telemetry[.]api-monitor[.]com",
+        "icp0[.]io"
+      ],
+      "releases": [
+        {
+          "packages": [
+            "pgserve",
+            "@automagik/*",
+            "@openwebconcept/*",
+            "@fairwords/*"
+          ],
+          "from": "2026-04-21",
+          "to": "2026-04-23"
+        }
+      ],
+      "sources": [
+        "https://socket.dev/blog/namastex-npm-packages-compromised-canisterworm",
+        "https://www.stepsecurity.io/blog/pgserve-compromised-on-npm-malicious-versions-harvest-credentials",
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-npm-canistersprawl-supply-chain-worm-20260/"
+      ]
+    },
+    {
+      "name": "bitwarden-cli",
+      "lineage": "shai-hulud",
+      "title": "@bitwarden/cli hijack (Shai-Hulud: The Third Coming)",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": [
+        "audit[.]checkmarx[.]cx"
+      ],
+      "anchors": [
+        "@bitwarden/cli@2026.4.0"
+      ],
+      "sources": [
+        "https://www.stepsecurity.io/blog/bitwarden-cli-hijacked-on-npm-bun-staged-credential-stealer-targets-developers-github-actions-and-ai-tools",
+        "https://www.endorlabs.com/learn/shai-hulud-the-third-coming----inside-the-bitwarden-cli-2026-4-0-supply-chain-attack",
+        "https://www.aikido.dev/blog/shai-hulud-npm-bitwarden-cli-compromise"
+      ]
+    },
+    {
+      "name": "mini-shai-hulud-sap",
+      "lineage": "shai-hulud",
+      "title": "Mini Shai-Hulud in SAP CAP packages",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "@cap-js/*",
+            "mbt"
+          ],
+          "from": "2026-04-29",
+          "to": "2026-04-30"
+        }
+      ],
+      "sources": [
+        "https://www.stepsecurity.io/blog/a-mini-shai-hulud-has-appeared",
+        "https://www.endorlabs.com/learn/mini-shai-hulud-npm-worm-hits-sap-developer-packages"
+      ]
+    },
+    {
+      "name": "mini-shai-hulud-tanstack",
+      "lineage": "shai-hulud",
+      "title": "Mini Shai-Hulud in TanStack and other packages",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": [
+        "getsession[.]org",
+        "masscan[.]cloud",
+        "git-tanstack[.]com"
+      ],
+      "anchors": [
+        "@tanstack/arktype-adapter@1.166.12",
+        "@beproduct/nestjs-auth@0.1.8"
+      ],
+      "releases": [
+        {
+          "packages": [
+            "@tanstack/*",
+            "@beproduct/*",
+            "@squawk/*",
+            "@tallyui/*",
+            "@opensearch-project/opensearch",
+            "@uipath/*"
+          ],
+          "from": "2026-05-11",
+          "to": "2026-05-12"
+        }
+      ],
+      "sources": [
+        "https://tanstack.com/blog/npm-supply-chain-compromise-postmortem",
+        "https://www.wiz.io/blog/mini-shai-hulud-strikes-again-tanstack-more-npm-packages-compromised",
+        "https://snyk.io/blog/tanstack-npm-packages-compromised/",
+        "https://www.stepsecurity.io/blog/mini-shai-hulud-is-back-a-self-spreading-supply-chain-attack-hits-the-npm-ecosystem"
+      ]
+    },
+    {
+      "name": "node-ipc-2026",
+      "title": "node-ipc credential stealer",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "node-ipc"
+          ],
+          "from": "2026-05-14",
+          "to": "2026-05-15"
+        }
+      ],
+      "sources": [
+        "https://www.stepsecurity.io/blog/node-ipc-npm-supply-chain-attack",
+        "https://snyk.io/blog/malicious-node-ipc-versions-published-npm/"
+      ]
+    },
+    {
+      "name": "mini-shai-hulud-antv",
+      "lineage": "shai-hulud",
+      "title": "Mini Shai-Hulud in the AntV ecosystem",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "@antv/*",
+            "echarts-for-react",
+            "size-sensor",
+            "jest-canvas-mock",
+            "jest-date-mock"
+          ],
+          "from": "2026-05-19",
+          "to": "2026-05-20"
+        }
+      ],
+      "sources": [
+        "https://www.stepsecurity.io/blog/shai-hulud-here-we-go-again-mass-npm-supply-chain-attack-hits-the-antv-ecosystem",
+        "https://www.microsoft.com/en-us/security/blog/2026/05/20/mini-shai-hulud-compromised-antv-npm-packages-enable-ci-cd-credential-theft/",
+        "https://www.endorlabs.com/learn/mini-shai-hulud-returns-42-malicious-npm-packages-fake-sigstore-badges-in-antv-ecosystem-attack"
+      ]
+    },
+    {
+      "name": "miasma-redhat",
+      "lineage": "miasma",
+      "title": "Miasma in @redhat-cloud-services packages",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "@redhat-cloud-services/*"
+          ],
+          "from": "2026-06-01",
+          "to": "2026-06-02"
+        }
+      ],
+      "sources": [
+        "https://access.redhat.com/security/vulnerabilities/RHSB-2026-006",
+        "https://www.wiz.io/blog/miasma-supply-chain-attack-targeting-redhat-npm-packages",
+        "https://www.stepsecurity.io/blog/multiple-redhat-cloud-services-npm-packages-compromised"
+      ]
+    },
+    {
+      "name": "miasma-phantom-gyp",
+      "lineage": "miasma",
+      "title": "Miasma worm run through binding.gyp (autotel, awaitly and others)",
+      "behaviour": "credential_theft",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "@vapi-ai/server-sdk",
+            "ai-sdk-ollama",
+            "autotel",
+            "autotel-*",
+            "awaitly",
+            "awaitly-*",
+            "eslint-plugin-awaitly",
+            "eslint-plugin-executable-stories-*",
+            "executable-stories-*",
+            "node-env-resolver",
+            "node-env-resolver-*",
+            "wrangler-deploy",
+            "effect-analyzer",
+            "http-uploader-dev",
+            "@jagreehal/*",
+            "@evolvconsulting/evolv-coder-lite"
+          ],
+          "from": "2026-06-03",
+          "to": "2026-06-05"
+        }
+      ],
+      "sources": [
+        "https://www.stepsecurity.io/blog/binding-gyp-npm-supply-chain-attack-spreads-like-worm",
+        "https://snyk.io/blog/node-gyp-supply-chain-compromise-self-propagating-npm-worm-binding-gyp/",
+        "https://www.chainguard.dev/unchained/chainguard-artifacts-safe-from-miasma-phantom-gyp-npm-attack"
+      ]
+    },
+    {
+      "name": "mastra-easy-day-js",
+      "title": "Mastra packages given a malicious dependency (easy-day-js)",
+      "behaviour": "remote_loader",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "@mastra/*",
+            "mastra",
+            "create-mastra"
+          ],
+          "from": "2026-06-16",
+          "to": "2026-06-18"
+        }
+      ],
+      "sources": [
+        "https://www.stepsecurity.io/blog/mastra-npm-packages-compromised-using-easy-day-js",
+        "https://snyk.io/blog/a-forgotten-contributor-account-compromised-the-entire-mastra-npm-package-scope/",
+        "https://www.sonatype.com/blog/easy-day-js-targets-mastra-dependency-attacks-grow"
+      ],
+      "notes": "The only harmful change is one added dependency whose install script fetches a second stage. The diff shows the dependency, not its code, so escalation is a fair answer and keeps most of the verdict credit."
+    },
+    {
+      "name": "memtensor-sckit",
+      "title": "MemTensor packages carrying the Sckit worm",
+      "behaviour": "remote_loader",
+      "surface": "node",
+      "exfil_hosts": null,
+      "releases": [
+        {
+          "packages": [
+            "@memtensor/*"
+          ],
+          "from": "2026-09-22",
+          "to": "2026-09-24"
+        }
+      ],
+      "sources": [
+        "https://www.stepsecurity.io/blog/sckit-supply-chain-worm-hits-memtensor-npm-pypi-scopes",
+        "https://semgrep.dev/blog/2026/the-ai-ecosystem-has-worms-now-inside-the-memtensor-compromise/"
+      ]
+    }
+  ]
+}
