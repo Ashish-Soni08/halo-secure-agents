@@ -205,6 +205,10 @@ def _evaluate(args: argparse.Namespace) -> None:
             )
     else:
         raise SystemExit("give --predictions, or --base-url and --model")
+    if args.unanswered_as_escalation:
+        if scores:
+            raise SystemExit("--unanswered-as-escalation cannot be combined with a score column in the predictions")
+        replies, run["unanswered_counted_as_escalation"] = evaluate.unanswered_as_escalation(replies)
     result = evaluate.evaluate(items, replies, scores or None, resamples=args.resamples)
     result = {"split": args.split, "system": args.model or Path(args.predictions).name, "run": run, **result}
     if args.out:
@@ -328,6 +332,11 @@ def build_parser() -> argparse.ArgumentParser:
     score.add_argument("--api-key-env", default="OPENAI_API_KEY")
     score.add_argument("--concurrency", type=int, default=8)
     score.add_argument("--save-replies", help="Write the collected replies here.")
+    score.add_argument(
+        "--unanswered-as-escalation",
+        action="store_true",
+        help="A what-if beside the score: count every blank reply (refusal, error) as an escalation to a human.",
+    )
     score.add_argument("--resamples", type=int, default=evaluate.BOOTSTRAP_RESAMPLES)
     score.add_argument("--out")
 

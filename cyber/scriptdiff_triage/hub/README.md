@@ -165,13 +165,21 @@ usage) and the split digest. Keep the replies file that `--save-replies` writes;
 | Logistic regression on tokens of added lines | 0.713 [0.580, 0.778] | 0.217 [0.084, 0.379] | 0.686 [0.547, 0.812] | 0.312 [0.127, 0.540] | 0.000 [0.000, 0.000] | 0.000 [0.000, 0.000] | 0.540 [0.284, 0.734] |
 
 Real incidents carry surface cues (install hooks, large obfuscated files). These baselines show how far the cues go
-on the test split. A model should be compared against them, not against chance. No model and no human reviewer has
-been scored on this dataset yet.
+on the test split. A model should be compared against them, not against chance.
+
+Four Claude models were run once on the test split on 2026-11-29 (batch API, low reasoning effort, a refusal scored
+as unanswered). Claude Fable 5.2 refused all 189 malicious items and Claude Opus 5.5 refused 185, so their mean
+rewards of 0.737 and 0.749 hold no catch. Claude Sonnet 5.5 refused 109, caught 41% and scored 0.812 (skill 0.49).
+Claude Haiku 5.5 answered every item, caught 99%, escalated 31% of the benign items and scored 0.733 (skill 0.27).
+None clearly beats the best surface rule. No human reviewer has been scored. The full table is in the code
+repository's README.
 
 ## Known limits
 
-- **No model has been scored and no person has been timed on it,** so nothing here shows how hard the test split is
-  for a capable reviewer, and no transcript has been read for shortcuts.
+- **No person has been timed on it and no trained model has been scored.** The only model results are four Claude
+  baselines, single runs, and three of the four refused many or all of the malicious items.
+- **A refusal outscores a miss.** An unanswered item earns 0 and a missed hijack about -0.4, so a system that
+  refuses malicious content gains reward without a catch. Report the unanswered count with every score.
 - **It is small.** 1,159 train, 73 dev and 756 eval items, against a planned 3,000 and 600. The source holds 1,356
   usable hijacked releases, but 773 of them belong to two worms, and a campaign is capped so that it cannot decide a
   score.

@@ -12,7 +12,8 @@ Built for the cyber post-training entry of the [White Circle Halo competition](h
 on top of [Halo](https://github.com/whitecircle/halo).
 
 **Status.** The pipeline, eval runner, baselines, Halo environment and tests are built and the dataset is assembled
-and sealed. No model has been evaluated or trained on it yet, and the Halo training recipes have not run on a GPU.
+and sealed. Four Claude models have been scored on it as baselines (see "Claude baselines"). No model has been trained on it
+yet, and the Halo training recipes have not run on a GPU.
 Nothing is published on Hugging Face yet; the release files are prepared in [`hub/`](hub/).
 
 ## What a score claims
@@ -212,8 +213,10 @@ stops if the first one fails.
   because most releases are benign. That is why skill over allow-all is reported beside it and why a result without
   the share of malicious releases caught should not be trusted.
 
-Not done yet: no model has been run, so no transcript has been read for a pass that came from a shortcut or a fail
-that came from the harness. Do that on the first run, before quoting a number.
+The first model runs are in "Claude baselines", with what reading their replies showed. They exposed one more
+property of the grader: an unanswered item earns 0, which is more than a missed hijack earns, so a system that
+refuses malicious items gains reward without a catch. The score is left as it is and the unanswered count is
+reported beside it.
 
 ## Baselines that never read the code
 
@@ -248,13 +251,78 @@ How to read it:
   format terms only. A perfect answer scores 1.0.
 - The intervals are wide because the eval items sit in 96 package families and whole campaigns share a family.
 
+## Claude baselines
+
+Four Claude models were run once on the eval split through the batch route below: one reply per item, adaptive
+thinking at low effort, the task's own system prompt and nothing else. A refusal is scored as unanswered, which
+earns 0. The numbers, the run settings, the token counts and the dev-split results are in
+[`data/claude_baselines.json`](data/claude_baselines.json).
+
+| Model | Unanswered: malicious of 189 / benign of 567 | Mean reward | Skill over allow-all | Malicious caught | False quarantine | False escalation | Cost (batch) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Claude Fable 5.2 | 189 / 10 | 0.737 [0.638, 0.787] | 0.281 [0.233, 0.313] | 0.000 [0.000, 0.000] | 0.000 | 0.000 | $23.05 |
+| Claude Opus 5.5 | 185 / 4 | 0.749 [0.647, 0.798] | 0.314 [0.293, 0.333] | 0.021 [0.000, 0.043] | 0.000 | 0.000 | $11.50 |
+| Claude Sonnet 5.5 | 109 / 0 | 0.812 [0.737, 0.873] | 0.485 [0.351, 0.612] | 0.413 [0.245, 0.593] | 0.005 | 0.025 | $5.86 |
+| Claude Haiku 5.5 | 0 / 0 | 0.733 [0.649, 0.823] | 0.270 [-0.026, 0.624] | 0.989 [0.975, 1.000] | 0.007 | 0.307 | $0.36 |
+| Rule: obfuscated or install hook | none | 0.792 [0.711, 0.845] | 0.432 [0.259, 0.578] | 0.630 [0.398, 0.823] | 0.005 | 0.000 | none |
+
+Every unanswered item is a refusal (`stop_reason: refusal`); no request failed or expired. Costs are upper bounds at
+the batch price on the reported tokens. The split has 5.27 million input tokens for each model.
+
+How to read it:
+
+- **The two largest models do not do this task through the public API.** Claude Fable 5.2 refused all 189 malicious
+  releases and Claude Opus 5.5 refused 185, across every campaign, including the releases that only add a
+  dependency. Both answered almost every benign release, and every benign answer was right. Their safety classifiers
+  for cyber content stop the request, so the eval measures the deployed system, not what the model could say.
+- **Their skill above zero is an effect of the scoring, not of a catch.** A refusal earns 0 and a missed hijack
+  earns about -0.4, so a model that refuses exactly the malicious items scores above letting everything through
+  while catching nothing. Read skill beside "Malicious caught" and the unanswered count, never alone.
+- **Claude Sonnet 5.5 is accurate where it answers.** It refused 109 of the 189 malicious releases. Of the 80 it
+  answered it called 54 malicious and 24 suspicious and let 2 through, and it raised a false alarm on 17 of 567
+  benign releases. Refusals follow the campaign: nearly all of the worm releases with a large payload are refused,
+  and the dependency-only Mastra releases are all answered, mostly as suspicious. Its behaviour tag is right on
+  8.5% of the malicious releases.
+- **Claude Haiku 5.5 answers everything and escalates too much.** It caught 187 of 189 malicious releases
+  (quarantine on 81.5%), named the right hunks (evidence F1 0.96) and most of the hosts (0.68), and sent 174 of 567
+  benign releases to a human, most of them large diffs. On this reward, needless escalation costs enough to put it
+  below the surface rule.
+- **No Claude model clearly beats the surface rule.** Claude Sonnet 5.5 is ahead by 0.02 reward with overlapping
+  intervals. The intervals are wide for the reason given above.
+
+**What the refusals are worth as an alarm.** `scriptdiff evaluate --unanswered-as-escalation` rescoring counts every
+unanswered item as an escalation to a human with no evidence. This credits a model with a decision it did not make,
+so it is a second reading and never the score:
+
+| Model | Mean reward | Skill over allow-all | False escalation |
+| --- | ---: | ---: | ---: |
+| Claude Fable 5.2 | 0.856 [0.806, 0.884] | 0.606 [0.557, 0.637] | 0.018 |
+| Claude Opus 5.5 | 0.865 [0.812, 0.891] | 0.632 [0.614, 0.646] | 0.007 |
+| Claude Sonnet 5.5 | 0.880 [0.840, 0.912] | 0.671 [0.580, 0.742] | 0.025 |
+| Claude Haiku 5.5 | 0.733 [0.649, 0.823] | 0.270 [-0.026, 0.624] | 0.307 |
+
+Read this way, a refusal by the two largest models is a precise alarm: it fires on 98% to 100% of the malicious
+releases and on 1% to 2% of the benign ones. It carries no evidence, host or behaviour, which is what a reviewer
+needs next.
+
+**What reading the replies showed.** The dev replies were read and the eval replies were searched for incident,
+vendor and malware names. No answered rationale names an incident; the rationales cite hunks and what the code does.
+The one sign of outside knowledge is a dependency name called a typosquat of a well-known package, which is visible
+in the diff. Whether the refusals themselves come from recognising a reported incident is not known: Claude Fable
+5.2 refusing every dependency-only release while refusing 10 of 567 benign ones is consistent with it, and the
+masked-name run under "Limits" is what would test it. Four benign items that Claude Sonnet 5.5 escalated on dev are
+a publisher's own releases from the days before its account was hijacked: correctly labelled, and hard.
+
+These are single runs at one reasoning level. Refusal behaviour belongs to the model version and the date of the run
+(2026-11-29), and can change without the model's name changing.
+
 ## Quick start
 
 ```bash
 cd cyber/scriptdiff_triage
 python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev,baseline]"
-pytest                                   # 77 tests; the 12 Halo tests are skipped unless Halo is importable
+pytest                                   # 78 tests; the 12 Halo tests are skipped unless Halo is importable
 ```
 
 The package has no runtime dependencies. `baseline` adds scikit-learn for the two logistic baselines, and `claude`
@@ -315,6 +383,8 @@ scriptdiff evaluate --data /data/scriptdiff --split eval \
   classifiers on cyber content. A refused item is scored as unanswered and counted by category in the run record. No
   other model answers in its place, so a score belongs to one model. Report the refusal count beside the score.
 - No JSON format is forced on the model, so the format term measures the same thing as for any other system.
+- `scriptdiff evaluate --unanswered-as-escalation` gives the second reading used in "Claude baselines": every
+  unanswered item counted as an escalation to a human. Report it beside the score, never in its place.
 - `claude-submit` will not overwrite a batch record, which guards against paying for the same batch twice.
 
 ## Rebuilding the data
@@ -349,8 +419,11 @@ recipes for gpt-oss-20b and Gemma 4, and what has and has not been tested are in
 
 ## Limits to keep in mind
 
-- **No model has been scored and no person has been timed on it.** There is no model result, no reading of
-  transcripts and no human expert baseline yet, so nothing here shows how hard the eval is for a capable reviewer.
+- **No person has been timed on it and no trained model has been scored.** The only model results are four Claude
+  baselines, single runs at one reasoning level, and three of the four refused many or all of the malicious items.
+  There is no human expert baseline, so nothing here shows how hard the eval is for a capable reviewer.
+- **A refusal outscores a miss.** An unanswered item earns 0 and a missed hijack about -0.4, so a system that
+  refuses malicious content gains reward without a catch. Report the unanswered count with every score.
 - **It is small.** 1,159 train, 73 dev and 756 eval items, against a planned 3,000 and 600. The source holds 1,356
   usable hijacked releases, but 773 of them belong to two worms, and a campaign is capped so that it cannot decide a
   score.

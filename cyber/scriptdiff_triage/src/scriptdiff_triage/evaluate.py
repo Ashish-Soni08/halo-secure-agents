@@ -173,6 +173,29 @@ def load_predictions(path: Path) -> tuple[dict[str, list[str]], dict[str, float]
     return replies, scores
 
 
+def unanswered_as_escalation(replies: Mapping[str, Sequence[str]]) -> tuple[dict[str, list[str]], int]:
+    """A second reading of a run, never its score: every blank reply (a refusal, an error, a timeout) becomes an
+    escalation to a human with no evidence. Returns the rewritten replies and how many were rewritten.
+
+    A deployed pipeline would route a refused item to a person, so this shows what the refusals are worth as an
+    alarm. It credits the model with a decision it did not make, which is why it is reported beside the score."""
+    escalation = json.dumps(
+        {
+            "verdict": "suspicious",
+            "action": POLICY["suspicious"],
+            "evidence_hunks": [],
+            "exfil_endpoints": [],
+            "behaviour": "none",
+            "rationale": "No answer was given; the release goes to a human.",
+        }
+    )
+    rewritten = {
+        item_id: [vote if vote.strip() else escalation for vote in votes] for item_id, votes in replies.items()
+    }
+    changed = sum(not vote.strip() for votes in replies.values() for vote in votes)
+    return rewritten, changed
+
+
 def _chat(url: str, payload: dict, api_key: str | None, timeout: float, retries: int) -> tuple[str, dict]:
     """One chat completion: the reply text and the token usage the server reports (empty where it reports none)."""
     request = urllib.request.Request(  # noqa: S310 - the URL is the operator's own endpoint
